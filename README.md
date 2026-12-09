@@ -1,40 +1,59 @@
-# monbooru-plugins
+# registry
 
 <picture>
   <img src=".github/banner-mascot.png" alt="" width="160">
 </picture>
 
-Registry of plugins, themes and auto-tagger models for [monbooru](https://github.com/monbooru/monbooru). Themes also work in [monloader](https://github.com/monbooru/monloader).
+Site profiles, rule sets, themes, auto-tagger models, plugins and apps for [monbooru](https://github.com/monbooru/monbooru).
 
-- **[PLUGINS.md](PLUGINS.md)**: plugins
-- **[THEMES.md](THEMES.md)**: themes
-- **[TAGGERS.md](TAGGERS.md)**: auto-tagger models
-- **[THIRD_PARTY_CLIENTS.md](THIRD_PARTY_CLIENTS.md)**: third-party clients
+## Downloading from the registry
+
+monloader's **Registry** tab (v1.16.0 and later) lists everything here. From it you can:
+
+- add a tag rule set, for downloads and for the auto-taggers;
+- add a site configuration;
+- install a theme, a tagger or a plugin into the monbooru it is paired with.
+
+monloader reads the registry when you open the tab or press Refresh.
+
+You can also download them by hand, without the Registry tab:
+
+- **Site**: put its file in a `profiles/` folder next to `monloader.toml`, restart monloader and add the site on its Sites page.
+- **Rule set**: copy its rules into your own on monloader's Rules page.
+- **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings -> Plugins.
+- **Tagger**: copy its folder into monbooru's models folder, press **Install** on its row in Settings -> Auto-Tagger.
+- **Plugin**: build it and drop the folder in `<configdir>/plugins/` and press **Enable** on its row in Settings -> Plugins.
+
+ `<configdir>` being the folder that holds `monbooru.toml` (`/config` on Docker).
+
+## What's here
+
+| folder | one entry | read by |
+| --- | --- | --- |
+| [`sites/`](sites) | a site profile `NAME.json` | monloader |
+| [`rules/`](rules) | a rule set `NAME.json` for sites tags and autotaggers| monloader, monbooru |
+| [`themes/`](themes) | a folder: `theme.css`, a licence, optionally a logo/favicon/drawings | monbooru, monloader |
+| [`taggers/`](taggers) | a folder: `model.json`, label rules and defaults | monworker |
+| [`plugins/`](plugins) | a plugin `NAME.json` | monbooru |
+| [`apps/`](apps) | a third-party client `NAME.json` | monloader |
+
+`registry.json` holds the maintainer's picks, the default rule sets and what was withdrawn.  
+Only Go plugins can install directly from monloader; the others link to their source.
 
 ## Before you install a plugin or a theme
 
-Being listed here is not a code review. Nothing has been verified: read the source, then build it yourself from the source you read. That's why every row has to link a public repo.
+Being listed here is not a code review. Read the source, then build it yourself from the source you read, that's why every entry has to link a public repo.   
+monbooru provides no runtime: a plugin that isn't a self-contained binary must say in its README what it needs.
 
-## Installing
+## Examples
 
-`<configdir>` is the folder that holds `monbooru.toml` (`/config` on Docker).
+[`examples/`](examples) holds starting points to copy.
 
-- **Plugin**: drop its folder (the one with a `plugin.toml`) in `<configdir>/plugins/` and press **Enable** on its row in **Settings -> Plugins**, or run it yourself on your network, pointed at monbooru. Either way, press **Approve** under **Pairing requests** in **Settings -> Plugins**. monbooru provides no runtime, so a plugin that isn't a self-contained binary should include in its README what it needs.
-- **Theme**: drop its folder in `<configdir>/themes/` (a bare `.css` file works for CSS-only themes) and pick it in **Settings -> Plugins**, or in monloader's **Settings**.
-- **Tagger**: copy its folder from [`taggers/`](taggers) into monbooru's models folder, then press **Install** on its row in **Settings -> Tagger** and run the command it shows to fetch the weights (the desktop app gives download links instead).
+## Sharing something, reporting a problem
 
-## In this repo
+See [CONTRIBUTING](CONTRIBUTING.md) and [POLICY.md](POLICY.md).
 
-- [`themes/dark`](themes/dark): starter dark theme with every variable, commented; copy the folder and start recoloring.
-- [`themes/light`](themes/light): the shipped light theme.
-- [`themes/legacy-dark`](themes/legacy-dark), [`themes/legacy-light`](themes/legacy-light): the legacy themes, with the previous logo and no drawings.
-- [`taggers/`](taggers): the auto-tagger models.
-- [`examples/simple-edit`](examples/simple-edit): an example plugin in Go, with rotate as a relay button that supports batch actions, and crop as an open-mode page.
+## Licence
 
-## Reporting problems
-
-See [Report it](https://github.com/monbooru/monbooru/blob/main/CONTRIBUTING.md#report-it) in monbooru's CONTRIBUTING: it says which repo each kind of problem goes to, plugins, themes and taggers included.
-
-## Getting listed
-
-Open a PR that adds one row to [PLUGINS.md](PLUGINS.md), [THEMES.md](THEMES.md) or [TAGGERS.md](TAGGERS.md) (with the tagger's folder). See [CONTRIBUTING](CONTRIBUTING.md).
+`sites/`, `rules/`, `apps/`, the files of `plugins/` and `taggers/` and `registry.json` are public domain (CC0).   
+Each theme carries its own licence file.

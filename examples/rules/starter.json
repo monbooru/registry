@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "description": "One rule of each kind: renames, drops, a dropped category for one site, a skip, tagger rules",
+  "by": "leqwin",
+  "base": "",
+  "rules": [
+    {"tag": "*_request", "drop": true},
+    {"tag": "blonde", "rename": "blonde_hair"},
+    {"tag": "tagme", "drop": true},
+    {"skip": "gore"},
+    {"tagger": "wd-swinv2", "label": "english_text", "category": "meta"},
+    {"tagger": "wd-swinv2", "label": "greyscale", "category": "medium", "rename": "grayscale"},
+    {"tagger": "wd-swinv2", "label": "text_focus", "drop": true},
+    {"category": "meta", "drop": true, "site": "gelbooru"},
+    {"tag": "seifuku", "rename": "school_uniform", "site": "yandere"}
+  ]
+}

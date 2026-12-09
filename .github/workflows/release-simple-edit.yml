@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'examples/simple-edit/**'
+      - 'examples/plugins/simple-edit/**'
       - '.github/workflows/release-simple-edit.yml'
   workflow_dispatch:
 
@@ -29,10 +29,10 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version-file: examples/simple-edit/go.mod
+          go-version-file: examples/plugins/simple-edit/go.mod
 
       - name: Build the archives
-        working-directory: examples/simple-edit
+        working-directory: examples/plugins/simple-edit
         run: |
           mkdir -p dist
           # linux and windows, on amd64 and arm64.
@@ -47,7 +47,7 @@ jobs:
             mkdir -p pkg/simple-edit
             CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
               go build -trimpath -ldflags '-s -w' -o "pkg/simple-edit/$bin" .
-            cp plugin.toml README.md pkg/simple-edit/
+            cp plugin.toml README.md LICENSE pkg/simple-edit/
             if [ "$os" = windows ]; then
               (cd pkg && zip -qr "../dist/simple-edit_${os}_${arch}.zip" simple-edit)
             else
@@ -79,4 +79,4 @@ jobs:
             gh release create "$TAG" --title simple-edit --notes "$notes"
           fi
 
-          gh release upload "$TAG" examples/simple-edit/dist/* --clobber
+          gh release upload "$TAG" examples/plugins/simple-edit/dist/* --clobber

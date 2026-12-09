@@ -1,1 +1,1 @@
-https://github.com/monbooru/monbooru-plugins
+https://github.com/monbooru/registry

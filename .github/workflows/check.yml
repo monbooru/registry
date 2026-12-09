@@ -1,0 +1,62 @@
+name: Check
+
+on:
+  pull_request_target:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Checkout the pull request's files
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          path: head
+          persist-credentials: false
+
+      - name: Checkout monloader
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: monbooru/monloader
+          ref: dev
+          path: monloader
+          persist-credentials: false
+
+      - name: Install Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: monloader/go.mod
+          cache: false
+
+      - name: Build the checker
+        working-directory: monloader
+        run: go build -o "$RUNNER_TEMP/registry-check" ./cmd/registry-check
+
+      - name: Check
+        env:
+          EVENT: ${{ github.event_name }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          if [ "$EVENT" = pull_request_target ]; then
+            "$RUNNER_TEMP/registry-check" -github -base main -author "$AUTHOR" -summary "$GITHUB_STEP_SUMMARY" head
+          else
+            "$RUNNER_TEMP/registry-check" -github main
+          fi

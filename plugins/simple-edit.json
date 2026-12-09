@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "description": "Rotate and crop images",
+  "by": "leqwin",
+  "source": "https://github.com/monbooru/registry/tree/main/examples/plugins/simple-edit",
+  "language": "go",
+  "contract": 1,
+  "monbooru": "v1.22.1",
+  "asks": [
+    "read",
+    "write"
+  ],
+  "adds": "rotate 90 and crop buttons on the image page and the gallery",
+  "repo": "https://github.com/monbooru/registry",
+  "path": "examples/simple-edit",
+  "commit": "9d275a40de0054130ed269831b5f5e811571b33b"
+}
