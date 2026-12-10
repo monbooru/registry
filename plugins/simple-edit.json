@@ -12,6 +12,6 @@
   ],
   "adds": "rotate 90 and crop buttons on the image page and the gallery",
   "repo": "https://github.com/monbooru/registry",
-  "path": "examples/simple-edit",
-  "commit": "9d275a40de0054130ed269831b5f5e811571b33b"
+  "path": "examples/plugins/simple-edit",
+  "commit": "c1fbddc0d4e4d24a1aa56138cf84db3a71e4b201"
 }

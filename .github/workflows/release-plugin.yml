@@ -1,0 +1,154 @@
+name: Release plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: "The plugin's name, its file in plugins/"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-plugin-${{ inputs.plugin }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      tag: ${{ steps.pin.outputs.tag }}
+      commit: ${{ steps.pin.outputs.commit }}
+      exists: ${{ steps.pin.outputs.exists }}
+    steps:
+      - name: Checkout the registry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+
+      - name: Read the plugin's pin
+        id: pin
+        env:
+          NAME: ${{ inputs.plugin }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$NAME" in *[!a-z0-9_-]*|'') echo "::error::not a plugin name: $NAME"; exit 1;; esac
+          file="registry/plugins/$NAME.json"
+          [ -f "$file" ] || { echo "::error::no $file"; exit 1; }
+          [ "$(jq -r .language "$file")" = go ] || { echo "::error::$NAME is not a Go plugin"; exit 1; }
+          repo=$(jq -r .repo "$file" | sed 's#^https://github.com/##')
+          path=$(jq -r .path "$file")
+          commit=$(jq -r .commit "$file")
+          printf '%s' "$commit" | grep -qE '^[0-9a-f]{40}$' || { echo "::error::commit is not 40 hex"; exit 1; }
+          tag="plugin-$NAME-$(printf '%s' "$commit" | cut -c1-12)"
+          exists=false
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exists=true
+            echo "$tag is released already; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          { echo "repo=$repo"; echo "path=$path"; echo "commit=$commit"; echo "tag=$tag"; echo "exists=$exists"; } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the pinned commit
+        if: steps.pin.outputs.exists == 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: src
+          persist-credentials: false
+
+      - name: Install Go
+        if: steps.pin.outputs.exists == 'false'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: src/${{ steps.pin.outputs.path }}/go.mod
+          cache: false
+
+      - name: Build the archives
+        if: steps.pin.outputs.exists == 'false'
+        env:
+          NAME: ${{ inputs.plugin }}
+          PLUGIN_PATH: ${{ steps.pin.outputs.path }}
+        run: |
+          case "$PLUGIN_PATH" in /*|*..*) echo "::error::bad path"; exit 1;; esac
+          cd "src/$PLUGIN_PATH"
+          mkdir -p "$RUNNER_TEMP/dist"
+          for target in linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            os=${target%/*}
+            arch=${target#*/}
+            bin=$NAME
+            if [ "$os" = windows ]; then
+              bin=$NAME.exe
+            fi
+            rm -rf "$RUNNER_TEMP/pkg"
+            mkdir -p "$RUNNER_TEMP/pkg/$NAME"
+            CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
+              go build -trimpath -ldflags '-s -w' -o "$RUNNER_TEMP/pkg/$NAME/$bin" .
+            for f in plugin.toml README.md LICENSE; do
+              if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/pkg/$NAME/"; fi
+            done
+            if [ "$os" = windows ]; then
+              (cd "$RUNNER_TEMP/pkg" && zip -qr "$RUNNER_TEMP/dist/${NAME}_${os}_${arch}.zip" "$NAME")
+            else
+              tar -czf "$RUNNER_TEMP/dist/${NAME}_${os}_${arch}.tar.gz" -C "$RUNNER_TEMP/pkg" "$NAME"
+            fi
+          done
+          ls -l "$RUNNER_TEMP/dist"
+
+      - name: Keep the archives
+        if: steps.pin.outputs.exists == 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dist
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: needs.build.outputs.exists == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: dist
+          path: dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.plugin }}
+          TAG: ${{ needs.build.outputs.tag }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::$TAG appeared while building; it is never replaced"
+            exit 1
+          fi
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$NAME $(printf '%s' "$COMMIT" | cut -c1-12)" \
+            --notes "Built from commit $COMMIT. Install it from monloader's Registry tab, or unpack the archive for your machine into <configdir>/plugins/ and press Enable in monbooru's Settings -> Plugins."
+          {
+            echo "Paste into plugins/$NAME.json:"
+            echo '```json'
+            echo '"assets": {'
+            first=true
+            for f in dist/*; do
+              base=$(basename "$f")
+              platform=${base#"${NAME}_"}
+              platform=${platform%.tar.gz}
+              platform=${platform%.zip}
+              $first || echo ','
+              first=false
+              printf '  "%s": {"url": "https://github.com/%s/releases/download/%s/%s", "size": %s, "sha256": "%s"}' \
+                "$platform" "$GITHUB_REPOSITORY" "$TAG" "$base" "$(stat -c %s "$f")" "$(sha256sum "$f" | cut -d' ' -f1)"
+            done
+            echo
+            echo '}'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
