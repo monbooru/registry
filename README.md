@@ -55,5 +55,5 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [POLICY.md](POLICY.md).
 
 ## Licence
 
-`sites/`, `rules/`, `apps/`, the files of `plugins/` and `taggers/` and `registry.json` are public domain (CC0).   
+The files in `sites/`, `rules/`, `apps/`, `plugins/`, `taggers/` and `registry.json` are public domain (CC0).   
 Each theme carries its own licence file.
