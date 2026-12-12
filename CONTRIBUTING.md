@@ -78,7 +78,7 @@ When you write a file by hand:
 - A site profile, a rule set or a theme can be added from the Registry tab right away, and an app is listed there with its link.
 - A tagger can be installed once the registry has signed its files, which takes an hour at most.
 - A Go plugin is built here from the commit its file names, and can be installed directly from the tab once the build has been added to its manifest and signed. A plugin in another language is listed with a link to its repo.
-- The `+N` beside your entry in the tab is a link to your pull request, where anyone can vote with a thumbs-up. The count is read once a day.
+- Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category, anyone can vote with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry in the tab links to it. The votes are counted once a day and after each merge.
 
 ## Good to know
 

@@ -1,0 +1,6 @@
+{
+  "plugins/image-converter": [6],
+  "plugins/tag-cloud": [7],
+  "themes/lainbooru": [1],
+  "themes/old_steam": [4]
+}

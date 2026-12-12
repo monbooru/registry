@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: stats
+  group: ${{ github.event_name == 'pull_request_target' && !github.event.pull_request.merged && format('stats-{0}', github.run_id) || 'stats' }}
   cancel-in-progress: false
 
 jobs:
@@ -22,6 +22,8 @@ jobs:
       contents: read
       discussions: write
       pull-requests: read
+    outputs:
+      counted: ${{ steps.count.outputs.counted }}
     steps:
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,22 +35,33 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: sh .github/scripts/stats.sh open >> "$GITHUB_STEP_SUMMARY"
+          HISTORY: ${{ runner.temp }}/out/history.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          sh .github/scripts/stats.sh open >> "$GITHUB_STEP_SUMMARY"
 
       - name: Count the votes
+        id: count
+        if: ${{ !cancelled() }}
         env:
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: sh .github/scripts/stats.sh count > "$RUNNER_TEMP/stats.json"
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          sh .github/scripts/stats.sh count > "$RUNNER_TEMP/stats.json"
+          mv "$RUNNER_TEMP/stats.json" "$RUNNER_TEMP/out/stats.json"
+          echo "counted=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep the counts
+        if: ${{ !cancelled() && steps.count.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stats
-          path: ${{ runner.temp }}/stats.json
+          path: ${{ runner.temp }}/out/
 
   write:
     needs: count
+    if: ${{ !cancelled() && needs.count.outputs.counted == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -72,17 +85,21 @@ jobs:
           else
             git checkout -q --orphan stats
           fi
+          same=false
           if [ -f stats.json ]; then
             same=$(jq -n --slurpfile a stats.json --slurpfile b ../new/stats.json '$a[0].votes == $b[0].votes')
             age=$(( $(date +%s) - $(date -d "$(jq -r .at stats.json)" +%s) ))
-            if [ "$same" = true ] && [ "$age" -lt 259200 ]; then
-              echo "The counts did not change." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
+            [ "$age" -lt 259200 ] || same=false
           fi
-          cp ../new/stats.json stats.json
+          [ "$same" = true ] || cp ../new/stats.json stats.json
+          [ ! -f ../new/history.json ] || cp ../new/history.json history.json
           git add stats.json
+          [ ! -f history.json ] || git add history.json
+          if git diff --cached --quiet; then
+            echo "The counts did not change." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "stats: $(jq -r .at stats.json)"
+            commit -q -m "stats: $(jq -r .at ../new/stats.json)"
           git push -q origin HEAD:stats
           { echo '```json'; cat stats.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
