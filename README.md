@@ -8,13 +8,14 @@ Site profiles, rule sets, themes, auto-tagger models, plugins and apps for [monb
 
 ## Downloading from the registry
 
-monloader's **Registry** tab (v1.16.0 and later) lists everything here. From it you can:
+monloader's **Registry** tab lists everything here. From it you can:
 
 - add a tag rule set, for downloads and for the auto-taggers;
 - add a site configuration;
 - install a theme, a tagger or a plugin into the monbooru it is paired with.
 
-monloader reads the registry when you open the tab or press Refresh.
+monloader reads the registry when you open the tab or press Refresh.  
+Only Go plugins can install directly from monloader; the others link to their source.
 
 You can also download them by hand, without the Registry tab:
 
@@ -28,17 +29,7 @@ You can also download them by hand, without the Registry tab:
 
 ## What's here
 
-| folder | one entry | read by |
-| --- | --- | --- |
-| [`sites/`](sites) | a site profile `NAME.json` | monloader |
-| [`rules/`](rules) | a rule set `NAME.json` for sites tags and autotaggers| monloader, monbooru |
-| [`themes/`](themes) | a folder: `theme.css`, a licence, optionally a logo/favicon/drawings | monbooru, monloader |
-| [`taggers/`](taggers) | a folder: `model.json`, label rules and defaults | monworker |
-| [`plugins/`](plugins) | a plugin `NAME.json` | monbooru |
-| [`apps/`](apps) | a third-party client `NAME.json` | monloader |
-
-`registry.json` holds the maintainer's picks, the default rule sets and what was withdrawn.  
-Only Go plugins can install directly from monloader; the others link to their source.
+One folder per kind: [`sites/`](sites), [`rules/`](rules), [`themes/`](themes), [`taggers/`](taggers), [`plugins/`](plugins) and [`apps/`](apps). See [CONTRIBUTING](CONTRIBUTING.md#whats-in-the-registry).
 
 ## Before you install a plugin or a theme
 
