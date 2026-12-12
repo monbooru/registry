@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "at": "2026-12-12T10:44:09Z",
+  "votes": {
+    "plugins/image-converter": {
+      "up": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/pull/6"
+    },
+    "apps/boorusphere": {
+      "up": 0,
+      "stars": 1
+    },
+    "apps/unofficial-monsender-android": {
+      "up": 0,
+      "stars": 4
+    },
+    "themes/lainbooru": {
+      "up": 0,
+      "stars": 3,
+      "url": "https://github.com/monbooru/registry/pull/1"
+    },
+    "themes/old_steam": {
+      "up": 0,
+      "stars": 3
+    }
+  }
+}
