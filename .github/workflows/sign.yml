@@ -1,0 +1,118 @@
+name: Sign
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.manifest.outputs.changed }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Build the manifest
+        id: manifest
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          sh .github/scripts/manifest.sh > "$RUNNER_TEMP/out/manifest.json"
+          changed=true
+          if curl -fsS "https://raw.githubusercontent.com/$REPO/signed/manifest.json" -o "$RUNNER_TEMP/old.json" 2>/dev/null; then
+            changed=$(jq -n --slurpfile a "$RUNNER_TEMP/old.json" --slurpfile b "$RUNNER_TEMP/out/manifest.json" \
+              '($a[0].files != $b[0].files) or ($a[0].withdrawn != $b[0].withdrawn) or (now - ($a[0].at | fromdateiso8601) > 72000)')
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          [ "$changed" = true ] || echo "The manifest did not change and was signed less than 20 hours ago." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the manifest
+        if: steps.manifest.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: manifest
+          path: ${{ runner.temp }}/out/manifest.json
+
+  sign:
+    needs: manifest
+    if: needs.manifest.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: signing
+    permissions: {}
+    steps:
+      - name: Get the manifest
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: manifest
+          path: out
+
+      - name: Sign it
+        env:
+          KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "The REGISTRY_SIGNING_KEY secret is not set." >&2; exit 1; }
+          jq -e '.format == 1 and (.files | type == "object")' out/manifest.json > /dev/null
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.pem"
+          cd out
+          /usr/bin/openssl pkeyutl -sign -inkey "$RUNNER_TEMP/key.pem" -rawin -in manifest.json -out manifest.bin
+          /usr/bin/openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -out "$RUNNER_TEMP/pub.pem"
+          rm -f "$RUNNER_TEMP/key.pem"
+          /usr/bin/openssl pkeyutl -verify -pubin -inkey "$RUNNER_TEMP/pub.pem" -rawin -in manifest.json -sigfile manifest.bin
+          base64 -w0 manifest.bin > manifest.sig
+          rm manifest.bin
+          pub=$(grep -v '^-----' "$RUNNER_TEMP/pub.pem")
+          [ "$pub" = "MCowBQYDK2VwAyEAEZgCR32+ZAs/QZF7nsy1qDDscuwr+ik+ZfmPEFCJihA=" ] || { echo "The key is not the one the apps carry: $pub" >&2; exit 1; }
+
+      - name: Keep the signed manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed
+          path: out/
+
+  write:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Get the signed manifest
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed
+          path: new
+
+      - name: Write it to the signed branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git init -q out && cd out
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin signed 2>/dev/null; then
+            git checkout -q -b signed FETCH_HEAD
+          else
+            git checkout -q --orphan signed
+          fi
+          cp ../new/manifest.json ../new/manifest.sig .
+          git add manifest.json manifest.sig
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "signed: $(jq -r .at manifest.json)"
+          git push -q origin HEAD:signed

@@ -42,7 +42,7 @@ Only Go plugins can install directly from monloader; the others link to their so
 
 ## Before you install a plugin or a theme
 
-Being listed here is not a code review. Read the source, then build it yourself from the source you read, that's why every entry has to link a public repo.   
+Being listed here is not a code review. A plugin's program is built by the registry's CI from the a specific commit; read its source before you enable it.   
 monbooru provides no runtime: a plugin that isn't a self-contained binary must say in its README what it needs.
 
 ## Examples

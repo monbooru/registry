@@ -1,0 +1,79 @@
+name: Stats
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Count the votes
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: sh .github/scripts/stats.sh > "$RUNNER_TEMP/stats.json"
+
+      - name: Keep the counts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stats
+          path: ${{ runner.temp }}/stats.json
+
+  write:
+    needs: count
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Get the counts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stats
+          path: new
+
+      - name: Write them to the stats branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git init -q out && cd out
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin stats 2>/dev/null; then
+            git checkout -q -b stats FETCH_HEAD
+          else
+            git checkout -q --orphan stats
+          fi
+          if [ -f stats.json ]; then
+            same=$(jq -n --slurpfile a stats.json --slurpfile b ../new/stats.json '$a[0].votes == $b[0].votes')
+            age=$(( $(date +%s) - $(date -d "$(jq -r .at stats.json)" +%s) ))
+            if [ "$same" = true ] && [ "$age" -lt 259200 ]; then
+              echo "The counts did not change." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          cp ../new/stats.json stats.json
+          git add stats.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "stats: $(jq -r .at stats.json)"
+          git push -q origin HEAD:stats
+          { echo '```json'; cat stats.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
