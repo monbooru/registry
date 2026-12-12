@@ -1,28 +1,474 @@
 {
   "format": 1,
-  "at": "2026-12-12T10:44:09Z",
+  "at": "2026-12-12T11:25:32Z",
   "votes": {
+    "sites/8muses": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/8"
+    },
+    "sites/aibooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/9"
+    },
+    "sites/allporncomic": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/10"
+    },
+    "sites/atfbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/11"
+    },
+    "sites/bluesky": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/12"
+    },
+    "sites/booruvar": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/13"
+    },
+    "sites/civitai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/14"
+    },
+    "sites/danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/15"
+    },
+    "sites/derpibooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/16"
+    },
+    "sites/deviantart": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/17"
+    },
+    "sites/dynastyscans": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/18"
+    },
+    "sites/e621": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/19"
+    },
+    "sites/e926": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/20"
+    },
+    "sites/exhentai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/21"
+    },
+    "sites/fantia": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/22"
+    },
+    "sites/furaffinity": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/23"
+    },
+    "sites/furbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/24"
+    },
+    "sites/gelbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/25"
+    },
+    "sites/hentai2read": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/26"
+    },
+    "sites/hentaihere": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/27"
+    },
+    "sites/hentainexus": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/28"
+    },
+    "sites/hitomi": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/29"
+    },
+    "sites/hypnohub": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/30"
+    },
+    "sites/idolcomplex": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/31"
+    },
+    "sites/imhentai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/32"
+    },
+    "sites/kaliscan": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/33"
+    },
+    "sites/konachan": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/34"
+    },
+    "sites/leftybooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/35"
+    },
+    "sites/lolibooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/36"
+    },
+    "sites/mangadex": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/37"
+    },
+    "sites/mangafox": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/38"
+    },
+    "sites/mangafreak": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/39"
+    },
+    "sites/mangahere": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/40"
+    },
+    "sites/mangakakalot": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/41"
+    },
+    "sites/manganato": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/42"
+    },
+    "sites/mangapark": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/43"
+    },
+    "sites/mangaread": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/44"
+    },
+    "sites/mangareader": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/45"
+    },
+    "sites/mangatown": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/46"
+    },
+    "sites/natomanga": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/47"
+    },
+    "sites/nelomanga": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/48"
+    },
+    "sites/newgrounds": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/49"
+    },
+    "sites/nhentai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/50"
+    },
+    "sites/paheal": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/51"
+    },
+    "sites/pixiv": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/52"
+    },
+    "sites/ponybooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/53"
+    },
+    "sites/realbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/54"
+    },
+    "sites/rule34": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/55"
+    },
+    "sites/rule34us": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/56"
+    },
+    "sites/safebooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/57"
+    },
+    "sites/sakugabooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/58"
+    },
+    "sites/sankaku": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/59"
+    },
+    "sites/schalenetwork": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/60"
+    },
+    "sites/simplyhentai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/61"
+    },
+    "sites/tbib": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/62"
+    },
+    "sites/tcbscans": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/63"
+    },
+    "sites/tmohentai": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/64"
+    },
+    "sites/twibooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/65"
+    },
+    "sites/twitter": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/66"
+    },
+    "sites/weasyl": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/67"
+    },
+    "sites/xbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/68"
+    },
+    "sites/yandere": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/69"
+    },
+    "sites/zerochan": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/70"
+    },
+    "rules/example": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/71"
+    },
     "plugins/image-converter": {
       "up": 0,
+      "down": 0,
       "stars": 0,
-      "url": "https://github.com/monbooru/registry/pull/6"
+      "url": "https://github.com/monbooru/registry/discussions/72"
+    },
+    "plugins/simple-edit": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/73"
+    },
+    "plugins/tag-cloud": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/74"
     },
     "apps/boorusphere": {
       "up": 0,
-      "stars": 1
+      "down": 0,
+      "stars": 1,
+      "url": "https://github.com/monbooru/registry/discussions/75"
     },
     "apps/unofficial-monsender-android": {
       "up": 0,
-      "stars": 4
+      "down": 0,
+      "stars": 4,
+      "url": "https://github.com/monbooru/registry/discussions/76"
     },
     "themes/lainbooru": {
       "up": 0,
+      "down": 0,
       "stars": 3,
-      "url": "https://github.com/monbooru/registry/pull/1"
+      "url": "https://github.com/monbooru/registry/discussions/77"
+    },
+    "themes/light": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/78"
     },
     "themes/old_steam": {
       "up": 0,
-      "stars": 3
+      "down": 0,
+      "stars": 3,
+      "url": "https://github.com/monbooru/registry/discussions/79"
+    },
+    "taggers/animetimm-eva02": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/80"
+    },
+    "taggers/camie-v2": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/81"
+    },
+    "taggers/joytag": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/82"
+    },
+    "taggers/pixai-v1": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/83"
+    },
+    "taggers/wd-eva02-large-v3": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/84"
+    },
+    "taggers/wd-swinv2": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/85"
     }
   }
 }
