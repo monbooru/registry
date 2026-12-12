@@ -11,7 +11,7 @@ Site profiles, rule sets, themes, auto-tagger models, plugins and apps for [monb
 monloader's **Registry** tab lists everything here. From it you can:
 
 - add a tag rule set, for downloads and for the auto-taggers;
-- add a site configuration;
+- add a site profile;
 - install a theme, a tagger or a plugin into the monbooru it is paired with.
 
 monloader reads the registry when you open the tab or press Refresh.  
@@ -25,7 +25,7 @@ You can also download them by hand, without the Registry tab:
 - **Tagger**: copy its folder into monbooru's models folder, press **Install** on its row in Settings -> Auto-Tagger.
 - **Plugin**: build it and drop the folder in `<configdir>/plugins/` and press **Enable** on its row in Settings -> Plugins.
 
- `<configdir>` being the folder that holds `monbooru.toml` (`/config` on Docker).
+`<configdir>` is the folder that holds `monbooru.toml` (`/config` on Docker).
 
 ## What's here
 
@@ -33,7 +33,7 @@ One folder per kind: [`sites/`](sites), [`rules/`](rules), [`themes/`](themes), 
 
 ## Before you install a plugin or a theme
 
-Being listed here is not a code review. A plugin's program is built by the registry's CI from the a specific commit; read its source before you enable it.   
+Being listed here is not a code review. A Go plugin's program is built by the registry's CI from a specific commit; read its source before you enable it.   
 monbooru provides no runtime: a plugin that isn't a self-contained binary must say in its README what it needs.
 
 ## Examples
@@ -47,4 +47,4 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [POLICY.md](POLICY.md).
 ## Licence
 
 The files in `sites/`, `rules/`, `apps/`, `plugins/`, `taggers/` and `registry.json` are public domain (CC0).   
-Each theme carries its own licence file.
+Each theme carries its own licence file, and so do the plugin and the theme under `examples/`.
