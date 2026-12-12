@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-12T10:42:53Z",
+  "files": {
+    "plugins/image-converter.json": "d93ec7d3a5dc6b26e7f12ad6706449365a6ba2d3086b31d3729454a2701716a0",
+    "plugins/simple-edit.json": "da562760213662b9b7e890997cfb19684eb9fc172a705b3022e390a269f82923",
+    "plugins/tag-cloud.json": "76ab86df71589b3feb341ee49059fd8a6f7e061563536fbf981efa18deba904d",
+    "taggers/animetimm-eva02/dispatch_default.json": "e1edab7a4a39d104f360af72d8a65c055b30023e0cf0d4a16034146b9e5fd4b3",
+    "taggers/animetimm-eva02/model.json": "9bd3e424508a9b9d4dffcd0798d7850ffd60cbdb8100adb8b2b6fea588685691",
+    "taggers/animetimm-eva02/profile_default.json": "8b17599cf9d7b7a2df67277d051885ef49f161d747f9d2aab589eb48f7e6d405",
+    "taggers/camie-v2/dispatch_default.json": "09ada7418d298299bbc921eefe4bb9decf58b79a81b90882967188ca5a8de0f4",
+    "taggers/camie-v2/model.json": "ebeeb55e1b62b93c7f1ba487e43cec0e5fbc92aea111e8b7eb06ea6bb152a6e9",
+    "taggers/camie-v2/profile_default.json": "b1fbc27767a83cca858e8e5e7affdb762c86cb0bace4e6ee8fbcdd20d3dc2609",
+    "taggers/joytag/dispatch_default.json": "6e7afae84c2d855a68e16d1ebd09b42cc5fd5400174afb59d2c9f4fb1e777249",
+    "taggers/joytag/model.json": "1aed7756212b44e9e4c8e16bfa23ec9c0182775c0f4838c30d2d4fdb2344ecb3",
+    "taggers/joytag/profile_default.json": "eb7e211a011a12ef90eae960ff4f179a16b35ab8dde3c9c281155a3aca0025cd",
+    "taggers/pixai-v1/dispatch_default.json": "af7363d1a1ff20a64a1bfac3aa8ecc12940d926e2b76baee3dad6a90c7a7c4e4",
+    "taggers/pixai-v1/model.json": "cb6f66bf0aff5595d876977cbc5382652861005e292e873b4eca2fde4aa65783",
+    "taggers/pixai-v1/profile_default.json": "76608f83969702f7e213f6fc2d8537c7c9afc519087effe5c23aa5edccdffd5c",
+    "taggers/wd-eva02-large-v3/dispatch_default.json": "a972e424c5a6e98893c0bf365f7a2aaa873a040af8d1b707713e951ef1c84e5c",
+    "taggers/wd-eva02-large-v3/model.json": "3e3d3a2cccfcac25a62c2f087c684cf58898f35334433b174a1ea8b951f44234",
+    "taggers/wd-swinv2/dispatch_default.json": "a972e424c5a6e98893c0bf365f7a2aaa873a040af8d1b707713e951ef1c84e5c",
+    "taggers/wd-swinv2/model.json": "d2031fcfae9d77eac9cff26e5f58d7030e8482e3022a5434c63eac2d563d2f37",
+    "taggers/wd-swinv2/profile_default.json": "7b5a7fd8227eca6e7aa469e594e1a4106544d8bf6bab8b25fadeeb1ddae3a813"
+  },
+  "format": 1,
+  "withdrawn": []
+}
