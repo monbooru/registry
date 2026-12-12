@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+  pull_request_target:
+    types: [closed]
 
 permissions: {}
 
@@ -13,12 +15,13 @@ concurrency:
 
 jobs:
   count:
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
+      discussions: write
       pull-requests: read
-      issues: read
     steps:
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,11 +29,17 @@ jobs:
           ref: main
           persist-credentials: false
 
+      - name: Open a discussion for each entry
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: sh .github/scripts/stats.sh open >> "$GITHUB_STEP_SUMMARY"
+
       - name: Count the votes
         env:
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: sh .github/scripts/stats.sh > "$RUNNER_TEMP/stats.json"
+        run: sh .github/scripts/stats.sh count > "$RUNNER_TEMP/stats.json"
 
       - name: Keep the counts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
