@@ -38,7 +38,7 @@ monbooru provides no runtime: a plugin that isn't a self-contained binary must s
 
 ## Examples
 
-[`examples/`](examples) holds starting points to copy.
+[`examples/`](examples) holds starting points to copy. [`sdk/go`](sdk/go) is the helper to write a plugin in Go.
 
 ## Sharing something, reporting a problem
 
@@ -46,5 +46,5 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [POLICY.md](POLICY.md).
 
 ## Licence
 
-The files in `sites/`, `rules/`, `apps/`, `plugins/`, `taggers/` and `registry.json` are public domain (CC0).   
-Each theme carries its own licence file, and so do the plugin and the theme under `examples/`.
+The files in `sites/`, `rules/`, `apps/`, `plugins/`, `taggers/`, `sdk/` and `registry.json` are public domain (CC0).   
+Each theme carries its own licence file, and so do the plugins and the theme under `examples/`.

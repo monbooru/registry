@@ -10,7 +10,7 @@
 
 - A site profile or a tagger has no owner. Anyone may propose a change to it.
 - A rule set, a theme, a plugin or an app belongs to the author (the `by` name in the manifest). They have 14 days to answer a pull request that changes it; past that, the maintainer decides without them.
-- Only the maintainer changes what is outside the entry folders: `registry.json`, `examples/`, `.github/`, and the other files at the root.
+- Only the maintainer changes what is outside the entry folders: `registry.json`, `examples/`, `sdk/`, `.github/`, and the other files at the root.
 - A pull request whose author has not answered for 30 days is closed.
 
 ## Removing an entry

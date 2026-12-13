@@ -58,7 +58,7 @@ What to send:
 - **Rule set**: on monloader's Rules page, use Share your rules. The page also lists the tagger mappings you made in monbooru, so they can go in the same set. From monbooru you can get to that page with Share in monloader, in the share tab of a tagger's dialog.
 - **Theme**: a folder with a `theme.css` that only sets variables on `:root`, a `theme.json`, a `LICENSE` and your PNG images. The images are `logo.png`, `favicon.png` and the `mascot-*.png` drawings, named as in the [starter](examples/themes/starter), 128 KiB each at most and 512 KiB for the folder.
 - **Tagger**: a folder with a `model.json` giving the address, size and sha256 of each file of the model. The model has to be on Hugging Face, and each address has to name a commit (`/resolve/<commit>/`) so the file can't change. When the model needs them, add its settings as `profile_default.json` and its label rules as `dispatch_default.json`.
-- **Plugin**: one JSON file saying what it does, what it asks for (`asks`: read, write, delete), the oldest monbooru it has been tested with and where its source is. For a Go plugin, you can copy [`simple-edit.json`](plugins/simple-edit.json). Leave `assets` out, it is added after the CI build.
+- **Plugin**: one JSON file saying what it does, what it asks for, the oldest monbooru it has been tested with and where its source is. See [Listing a plugin](#listing-a-plugin).
 - **App**: one JSON file with its title, a description, its author, its platform, what it works with (monbooru, monloader, monsender) and its link.
 
 Please get it working on your own install before sending anything. You can find existing entries in the repo and [`examples/`](examples) has some simple examples to start from.
@@ -72,6 +72,23 @@ When you write a file by hand:
 - One entry per pull request: one file, or the folder of one theme or one tagger.
 - You can run the check yourself from a checkout of [monloader](https://github.com/monbooru/monloader): `go run ./cmd/registry-check path/to/registry`. With `-fix` it rewrites your file in the correct form.
 
+## Listing a plugin
+
+Write it in Go if you can: the registry builds it, and people install it from the Registry tab in one click. Another language works too, since everything is HTTP and JSON, but the plugin will be listed as a link and will need to be installed by hand.
+
+Start from one of the [examples](examples), and see [Writing a plugin](https://monbooru.github.io/mondocs/advanced/writing-plugins.html). Run `monbooru plugin check path/to/your-plugin` before sending it.
+
+For its file, copy [`quality.json`](plugins/quality.json), or [`upscale.json`](plugins/upscale.json) if it runs a model in monworker, and change the values:
+
+- The file's name is the plugin's name, and `command` in `plugin.toml` is `./NAME` (`./NAME.exe` for `command_windows`).
+- `asks` and `adds` repeat your `plugin.toml`. The check compares them with `-online`, once your commit is on GitHub, and `-fix` puts `asks` in the right order.
+- `commit` is the full hash of the commit to build. Leave `assets` out, it is added after the build.
+- In another language, leave out `repo`, `path` and `commit` too.
+
+A Go plugin is built here, for Linux and Windows:
+
+- `path` is a folder with a `main` package and its own `go.mod`, `.` for the top of the repo. Its Go version can't be newer than [monbooru's](https://github.com/monbooru/monbooru/blob/main/go.mod), and nothing can need a C compiler.
+- The archive only has the program, `plugin.toml`, `README.md` and `LICENSE`: put a page or an image in the program with `go:embed`.
 
 ## After the merge
 
@@ -90,7 +107,7 @@ An entry names who made it in `by`, and the Registry tab shows it. For a rule se
 
 A tagger's `by` is the author of the model. Like a site profile, its entry has no owner and anyone can send a change to it.
 
-The files in the registry are public domain (CC0), except the themes and the plugin and the theme under `examples/`, which each carry their own licence file. This is only about the files here: your plugin or your app keeps the licence it has in its own repo.
+The files in the registry are public domain (CC0), except the themes and the plugins and the theme under `examples/`, which each carry their own licence file. This is only about the files here: your plugin or your app keeps the licence it has in its own repo.
 
 ## Issues
 
@@ -102,4 +119,4 @@ For issues regarding a plugin, a theme or an app made by someone else: use its o
 - [Site profiles: the file format](https://monbooru.github.io/mondocs/addons/monloader/development.html#site-profiles)
 - [Themes: making your own and the variables](https://monbooru.github.io/mondocs/advanced/themes.html)
 - [Taggers: your own models](https://monbooru.github.io/mondocs/advanced/auto-tagger.html#your-own-models)
-- [Writing a plugin](https://monbooru.github.io/mondocs/advanced/api.html#writing-a-plugin)
+- [Writing a plugin](https://monbooru.github.io/mondocs/advanced/writing-plugins.html)

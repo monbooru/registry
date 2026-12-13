@@ -1,0 +1,113 @@
+contract        = 2
+version         = "0.1.0"
+description     = "Scores how sharp each image is, and says which of two copies to keep."
+command         = "./quality"
+command_windows = "./quality.exe"
+
+grants = ["read", "write"]
+events = ["image.added", "image.replaced"]
+
+[[slot]]
+id    = "image"
+slot  = "detail-panel"
+label = "Quality"
+media = "image"
+path  = "/box/image/{gallery}/{image_id}"
+
+[[slot]]
+id    = "rescore"
+slot  = "detail-actions"
+label = "Rescore"
+mode  = "relay"
+media = "image"
+path  = "/rescore"
+
+[[slot]]
+id    = "rescore-selection"
+slot  = "batch-bar"
+label = "Rescore"
+mode  = "relay"
+media = "image"
+path  = "/rescore"
+
+[[slot]]
+id    = "by-score"
+slot  = "sort"
+label = "Quality"
+key   = "score"
+
+[[slot]]
+id    = "tag"
+slot  = "tag-panel"
+label = "Quality across this tag"
+path  = "/box/tag/{gallery}/{tag}"
+
+[[slot]]
+id    = "rescore-tag"
+slot  = "tag-actions"
+label = "Rescore"
+mode  = "relay"
+path  = "/rescore"
+
+[[slot]]
+id    = "rescore-collection"
+slot  = "collection-actions"
+label = "score"
+mode  = "relay"
+path  = "/rescore"
+
+[[slot]]
+id    = "pair"
+slot  = "relations-panel"
+label = "Quality"
+path  = "/box/pair/{gallery}/{a}/{b}"
+
+[[slot]]
+id    = "keep"
+slot  = "relations-actions"
+label = "Keep the sharper"
+mode  = "relay"
+path  = "/keep"
+
+[[slot]]
+id    = "worst"
+slot  = "nav"
+label = "Quality"
+path  = "/worst/{gallery}"
+
+[[slot]]
+id    = "nightly"
+slot  = "schedule"
+label = "Score new images"
+path  = "/nightly"
+max   = "4h"
+
+[[slot]]
+id    = "status"
+slot  = "status"
+path  = "/status"
+
+[settings.what]
+type  = "search"
+label = "Score only"
+hint  = "A search. Empty scores every image."
+
+[settings.low]
+type    = "int"
+label   = "Low is under, in percent"
+default = 30
+min     = 0
+max     = 100
+
+[settings.tag]
+type  = "bool"
+label = "Tag low images low_quality"
+hint  = "It goes when a later score is better, or when this is unticked."
+
+[settings.blocks]
+type    = "int"
+label   = "JPEG blocks weigh"
+hint    = "What they take off a score at most, in percent. 0 looks at the sharpness alone."
+default = 50
+min     = 0
+max     = 100

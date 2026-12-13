@@ -43,7 +43,9 @@ jobs:
           repo=$(jq -r .repo "$file" | sed 's#^https://github.com/##')
           path=$(jq -r .path "$file")
           commit=$(jq -r .commit "$file")
-          printf '%s' "$commit" | grep -qE '^[0-9a-f]{40}$' || { echo "::error::commit is not 40 hex"; exit 1; }
+          case "$repo$path" in *[!A-Za-z0-9._/-]*) echo "::error::bad repo or path"; exit 1;; esac
+          case "$commit" in *[!0-9a-f]*) echo "::error::commit is not 40 hex"; exit 1;; esac
+          [ ${#commit} -eq 40 ] || { echo "::error::commit is not 40 hex"; exit 1; }
           tag="plugin-$NAME-$(printf '%s' "$commit" | cut -c1-12)"
           exists=false
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -76,6 +78,8 @@ jobs:
         run: |
           case "$PLUGIN_PATH" in /*|*..*) echo "::error::bad path"; exit 1;; esac
           cd "src/$PLUGIN_PATH"
+          grep -qE "^command *= *\"\./$NAME\"" plugin.toml || { echo "::error::plugin.toml needs command = \"./$NAME\""; exit 1; }
+          grep -qE "^command_windows *= *\"\./$NAME\.exe\"" plugin.toml || { echo "::error::plugin.toml needs command_windows = \"./$NAME.exe\""; exit 1; }
           mkdir -p "$RUNNER_TEMP/dist"
           for target in linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
             os=${target%/*}

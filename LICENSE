@@ -1,6 +1,6 @@
-sites/, rules/, apps/, examples/rules/, the JSON files of plugins/, taggers/ and
-registry.json are dedicated to the public domain under CC0 1.0 Universal, below.
-Each folder of themes/, examples/plugins/ and examples/themes/ is under the
+sites/, rules/, apps/, examples/rules/, the JSON files of plugins/, taggers/,
+sdk/ and registry.json are dedicated to the public domain under CC0 1.0 Universal,
+below. Each folder of themes/, examples/plugins/ and examples/themes/ is under the
 licence file it holds.
 
 Creative Commons Legal Code

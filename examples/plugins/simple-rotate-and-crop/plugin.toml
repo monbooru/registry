@@ -1,0 +1,31 @@
+contract        = 2
+version         = "1.0.0"
+description     = "Rotates and crops images."
+command         = "./simple-rotate-and-crop"
+command_windows = "./simple-rotate-and-crop.exe"
+
+grants = ["read", "write"]
+
+[[slot]]
+id    = "rotate"
+slot  = "detail-actions"
+label = "rotate 90"
+mode  = "relay"
+media = "image" # not on videos, animations and comics
+path  = "/rotate"
+
+[[slot]]
+id    = "rotate-selection"
+slot  = "batch-bar"
+label = "rotate 90"
+mode  = "relay"
+media = "image"
+path  = "/rotate"
+
+[[slot]]
+id    = "crop"
+slot  = "detail-actions"
+label = "crop"
+mode  = "open"
+media = "image"
+path  = "/crop/{gallery}/{image_id}?back={back_url}"
