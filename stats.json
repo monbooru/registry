@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-12T11:25:32Z",
+  "at": "2026-12-15T15:05:35Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -392,17 +392,29 @@
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/72"
     },
-    "plugins/simple-edit": {
+    "plugins/quality": {
       "up": 0,
       "down": 0,
       "stars": 0,
-      "url": "https://github.com/monbooru/registry/discussions/73"
+      "url": "https://github.com/monbooru/registry/discussions/86"
+    },
+    "plugins/simple-rotate-and-crop": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/87"
     },
     "plugins/tag-cloud": {
       "up": 0,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/74"
+    },
+    "plugins/upscale": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/88"
     },
     "apps/boorusphere": {
       "up": 0,
@@ -413,7 +425,7 @@
     "apps/unofficial-monsender-android": {
       "up": 0,
       "down": 0,
-      "stars": 4,
+      "stars": 3,
       "url": "https://github.com/monbooru/registry/discussions/76"
     },
     "themes/lainbooru": {
@@ -465,7 +477,7 @@
       "url": "https://github.com/monbooru/registry/discussions/84"
     },
     "taggers/wd-swinv2": {
-      "up": 0,
+      "up": 1,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/85"
