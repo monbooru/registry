@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-19T17:43:50Z",
+  "at": "2026-12-19T20:37:01Z",
   "files": {
     "plugins/image-converter.json": "d93ec7d3a5dc6b26e7f12ad6706449365a6ba2d3086b31d3729454a2701716a0",
-    "plugins/quality.json": "a6493a93988dc08c61b512a1b5bca67b48d4d62a899a76e0450aad71a8083d82",
-    "plugins/simple-rotate-and-crop.json": "42fcffce525db20ea8dc671e5757403fb8f75018afd75c437b387f3a38044a9c",
+    "plugins/quality.json": "ddbeba0770d9ab5d449a5b6f433633045ecac2e98161f6d04ac6b93b4f810098",
+    "plugins/simple-rotate-and-crop.json": "e9f71f9b350439420fcfbea354bbe3f0220aa2cf6f5160110495de6708c42afc",
     "plugins/tag-cloud.json": "76ab86df71589b3feb341ee49059fd8a6f7e061563536fbf981efa18deba904d",
-    "plugins/upscale.json": "5b9012dc3b19702938047dfbe94f45b6eb9ed4faacad35fe2b12e6e806fddd5f",
+    "plugins/upscale.json": "4d52d45651085179eed6dcb9397ea6423df2fc229509d0a68989b1bd62c554ac",
     "taggers/animetimm-eva02/dispatch_default.json": "e1edab7a4a39d104f360af72d8a65c055b30023e0cf0d4a16034146b9e5fd4b3",
     "taggers/animetimm-eva02/model.json": "9bd3e424508a9b9d4dffcd0798d7850ffd60cbdb8100adb8b2b6fea588685691",
     "taggers/animetimm-eva02/profile_default.json": "8b17599cf9d7b7a2df67277d051885ef49f161d747f9d2aab589eb48f7e6d405",
