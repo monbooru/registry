@@ -24,13 +24,20 @@
   img { display: block; width: 100%; height: 140px; object-fit: contain; }
   .score { display: flex; justify-content: space-between; padding: 3px 6px; }
   .score b { color: var(--fg); font-weight: normal; }
-  nav { margin-top: 12px; display: flex; gap: 12px; color: var(--fg-dim); }
+  .order { display: flex; }
+  .order a { padding: 3px 10px; color: var(--fg-dim); background: var(--bg-surface); border: 1px solid var(--border); }
+  .order a + a { border-left: 0; }
+  .order a.on { color: var(--fg); border-color: var(--plugin); box-shadow: inset 0 0 0 1px var(--plugin); }
+  .search { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+  nav { margin-top: 12px; display: flex; justify-content: flex-end; gap: 12px; color: var(--fg-dim); }
 </style>
 
 <header>
-  <span>{{.Scored}} scored in {{.Gallery}}, {{.Low}} low. The lowest first.</span>
-  {{if .Scoring}}<span>Scoring, {{.Left}} left: the task is at the top right.</span>
+  <span>{{.Scored}} scored, {{.Low}} low</span>
+  <span class="order"><a href="?order=asc"{{if eq .Order "asc"}} class="on"{{end}}>lowest first</a><a href="?order=desc"{{if eq .Order "desc"}} class="on"{{end}}>highest first</a></span>
+  {{if .Scoring}}<span>Scoring, {{.Left}} left.</span>
   {{else if .Left}}<form method="post"><button>Score the {{.Left}} left</button></form>{{end}}
+  <span class="search"><span>Search:</span>{{range .Searches}}<a href="/?q={{.Query}}&amp;sort={{$.Sort}}&amp;order=asc" target="_top">{{.Label}}</a>{{end}}</span>
 </header>
 
 <ul>
@@ -44,9 +51,9 @@
 
 {{if gt .Pages 1}}
 <nav>
-  {{if .Before}}<a href="?page={{.Before}}">&lsaquo; before</a>{{end}}
+  {{if .Before}}<a href="?order={{.Order}}&amp;page={{.Before}}">&lsaquo; prev</a>{{end}}
   <span>{{.Page}} / {{.Pages}}</span>
-  {{if lt .Page .Pages}}<a href="?page={{.After}}">next &rsaquo;</a>{{end}}
+  {{if lt .Page .Pages}}<a href="?order={{.Order}}&amp;page={{.After}}">next &rsaquo;</a>{{end}}
 </nav>
 {{end}}
 </html>

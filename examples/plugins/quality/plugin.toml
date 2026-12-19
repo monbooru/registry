@@ -107,7 +107,7 @@ hint  = "Taken off when a later score is better."
 [settings.blocks]
 type    = "int"
 label   = "JPEG blocks weight (%)"
-hint    = "What they take off a score at most. 0 looks at the sharpness alone."
+hint    = "0 looks at the sharpness alone."
 default = 50
 min     = 0
 max     = 100

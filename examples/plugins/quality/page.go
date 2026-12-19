@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	_ "embed"
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
@@ -19,6 +20,18 @@ var pageTemplate = template.Must(template.New("page").Parse(pageHTML))
 
 const perPage = 48
 
+type search struct{ Label, Query string }
+
+func (q *quality) searches() []search {
+	key := q.Key(keyScore)
+	return []search{
+		{fmt.Sprintf("low, under %.2f", q.set.Load().low), q.under()},
+		{"under 0.50", "data:" + key + ":<0.5"},
+		{"over 0.80", "data:" + key + ":>0.8"},
+		{"no score", q.wanted(q.noScore())},
+	}
+}
+
 type card struct {
 	ID    int64
 	Score float64
@@ -28,7 +41,11 @@ func (q *quality) worstPage(w http.ResponseWriter, r *http.Request) {
 	gallery := r.PathValue("gallery")
 	number, _ := strconv.Atoi(r.FormValue("page"))
 	number = max(number, 1)
-	found, err := q.worst(r.Context(), gallery, monplug.Visible(r)+" "+q.scored(), number, perPage)
+	order := "asc"
+	if r.FormValue("order") == "desc" {
+		order = "desc"
+	}
+	found, err := q.byScore(r.Context(), gallery, monplug.Visible(r)+" "+q.scored(), order, number, perPage)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadGateway)
 		return
@@ -41,6 +58,7 @@ func (q *quality) worstPage(w http.ResponseWriter, r *http.Request) {
 	view := map[string]any{
 		"Gallery": gallery, "Scored": found.Total, "Low": low, "Left": left, "Scoring": q.runs.Load() > 0,
 		"Page": number, "Pages": (found.Total + perPage - 1) / perPage, "Before": number - 1, "After": number + 1,
+		"Order": order, "Sort": "data:" + q.Key(keyScore), "Searches": q.searches(),
 	}
 	var cards []card
 	for _, img := range found.Results {

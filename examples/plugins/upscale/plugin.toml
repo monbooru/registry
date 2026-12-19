@@ -33,7 +33,7 @@ path  = "/box/{gallery}/{sha256}"
 [settings.below]
 type    = "int"
 label   = "Upscale images under (px)"
-hint    = "The long side. Larger ones are shown as they are. The worker takes 2048 at most."
+hint    = "The long side, 2048 at most."
 default = 1600
 min     = 64
 max     = 2048

@@ -50,9 +50,13 @@ type page struct {
 }
 
 func (q *quality) worst(ctx context.Context, gallery, query string, number, limit int) (page, error) {
+	return q.byScore(ctx, gallery, query, "asc", number, limit)
+}
+
+func (q *quality) byScore(ctx context.Context, gallery, query, order string, number, limit int) (page, error) {
 	var found page
-	err := q.Call(ctx, "GET", fmt.Sprintf("/images/search%s&sort=data:%s&order=asc&page=%d&limit=%d&q=%s",
-		monplug.In(gallery), q.Key(keyScore), number, limit, url.QueryEscape(query)), nil, &found)
+	err := q.Call(ctx, "GET", fmt.Sprintf("/images/search%s&sort=data:%s&order=%s&page=%d&limit=%d&q=%s",
+		monplug.In(gallery), q.Key(keyScore), order, number, limit, url.QueryEscape(query)), nil, &found)
 	return found, err
 }
 
