@@ -55,6 +55,9 @@ type Scope struct {
 type Reply struct {
 	Message string
 	Refresh bool
+	// Warn says the click was turned down, for a reason the person can act on: monbooru shows
+	// Message as a warning rather than a failure.
+	Warn bool
 }
 
 // Relay answers a button. monbooru only waits 10 s, use a Task for longer work.
@@ -70,7 +73,11 @@ func (p *Plugin) Relay(path string, fn func(context.Context, Click) (Reply, erro
 			log.Printf("%s: %v", path, err)
 			reply = Reply{Message: err.Error()}
 		}
-		answer(w, http.StatusOK, map[string]any{"ok": err == nil, "message": reply.Message, "refresh": reply.Refresh})
+		out := map[string]any{"ok": err == nil && !reply.Warn, "message": reply.Message, "refresh": reply.Refresh}
+		if reply.Warn {
+			out["level"] = "warn"
+		}
+		answer(w, http.StatusOK, out)
 	})
 }
 

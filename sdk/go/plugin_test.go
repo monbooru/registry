@@ -74,8 +74,11 @@ func TestSurfaces(t *testing.T) {
 	var click Click
 	p.Relay("/do/{what}", func(_ context.Context, c Click) (Reply, error) {
 		click = c
-		if c.Form.Text("note") == "bad" {
+		switch c.Form.Text("note") {
+		case "bad":
 			return Reply{}, errors.New("no such note")
+		case "later":
+			return Reply{Message: "not now", Warn: true}, nil
 		}
 		return Reply{Message: "done", Refresh: true}, nil
 	})
@@ -122,6 +125,7 @@ func TestSurfaces(t *testing.T) {
 	}{
 		{"POST", "/do/it", map[string]any{"gallery": "main", "slot": "relations-panel", "button": "go", "scope": map[string]any{"pair": map[string]int{"a": 1, "b": 2}}}, 200, `{"message":"done","ok":true,"refresh":true}`},
 		{"POST", "/do/it", map[string]any{"form": map[string]any{"note": "bad"}}, 200, `{"message":"no such note","ok":false,"refresh":false}`},
+		{"POST", "/do/it", map[string]any{"form": map[string]any{"note": "later"}}, 200, `{"level":"warn","message":"not now","ok":false,"refresh":false}`},
 		{"GET", "/box/main/artist:a%2Fb", nil, 200, `{"blocks":[{"text":"main artist:a/b"},{"pair":["a","b"]},{"label":"m","meter":0},{"label":"t","tags":["artist:x"]},{"link":"all","search":"artist:x"},{"images":[1,2]},` +
 			`{"table":{"head":["h"],"rows":[["c"]]}},{"level":"warn","notice":"n"},{"button":"go","confirm":"Sure?","mode":"relay","path":"/do/it"},{"button":"see","mode":"open","path":"/see"},` +
 			`{"form":[{"key":"note","type":"text","label":"Note","value":"x"}],"path":"/do/it","submit":"save"}],"refresh":2}`},
@@ -284,8 +288,12 @@ func TestTasksAndNotices(t *testing.T) {
 		t.Error("the task was not ended")
 	}
 	var refused *Error
-	if err := p.Notice(ctx, Info, "hi"); !errors.As(err, &refused) || refused.Status != 429 || refused.Code != "too_many_notices" {
+	err = p.Notice(ctx, Info, "hi")
+	if !errors.As(err, &refused) || refused.Status != 429 || refused.Code != "too_many_notices" {
 		t.Errorf("a sixth notice: %v", err)
+	}
+	if strings.Contains(err.Error(), "429") || strings.Contains(err.Error(), "too_many_notices") {
+		t.Errorf("the refusal reads %q, not monbooru's sentence", err)
 	}
 }
 
@@ -391,6 +399,19 @@ func TestInfer(t *testing.T) {
 	}
 }
 
+func TestStartInferSaysARefusalBeforeAnyWait(t *testing.T) {
+	f := newFake(t)
+	f.json("POST /api/v1/infer", 409, map[string]string{"code": "no_model", "error": "no worker holds realesrgan-x4"})
+	p := f.managed()
+	_, err := p.StartInfer(context.Background(), "realesrgan-x4", "main", 12)
+	if StatusOf(err) != 409 || err.Error() != "no worker holds realesrgan-x4" {
+		t.Errorf("refused: %v", err)
+	}
+	if len(f.got("GET", "/infer/")) != 0 {
+		t.Error("a refused run was waited on")
+	}
+}
+
 func TestPairing(t *testing.T) {
 	f := newFake(t)
 	polls := 0
@@ -468,5 +489,15 @@ func TestPairing(t *testing.T) {
 	p.stop()
 	if err := <-done; err != nil {
 		t.Error(err)
+	}
+}
+
+func TestARefusalWithoutASentenceSaysItsStatus(t *testing.T) {
+	f := newFake(t)
+	f.mux.HandleFunc("GET /api/v1/images/7", func(w http.ResponseWriter, _ *http.Request) { http.Error(w, "Bad Gateway", 502) })
+	p := f.managed()
+	_, err := p.Image(context.Background(), "", 7)
+	if StatusOf(err) != 502 || err.Error() != "502 Bad Gateway" {
+		t.Errorf("err = %q", err)
 	}
 }

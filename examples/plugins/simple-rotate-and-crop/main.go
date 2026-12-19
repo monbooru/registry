@@ -34,14 +34,14 @@ func main() {
 func (p plugin) rotate(ctx context.Context, click monplug.Click) (monplug.Reply, error) {
 	ids := click.Scope.ImageIDs
 	if len(ids) == 1 {
-		return monplug.Reply{Message: "rotated", Refresh: true}, p.rotateOne(ctx, click.Gallery, ids[0])
+		return monplug.Reply{Message: "Rotated.", Refresh: true}, p.rotateOne(ctx, click.Gallery, ids[0])
 	}
 	task, err := p.Task(ctx, "rotating", len(ids))
 	if err != nil {
 		return monplug.Reply{}, err
 	}
 	p.Go(func(ctx context.Context) { p.rotateAll(ctx, task, click.Gallery, ids) })
-	return monplug.Reply{Message: fmt.Sprintf("rotating %d images", len(ids))}, nil
+	return monplug.Reply{Message: fmt.Sprintf("Rotating %d images.", len(ids))}, nil
 }
 
 func (p plugin) rotateAll(ctx context.Context, task *monplug.Task, gallery string, ids []int64) {

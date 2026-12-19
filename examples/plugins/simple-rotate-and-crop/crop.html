@@ -26,12 +26,14 @@
  #box [data-grab=t], #box [data-grab=b] { cursor: ns-resize }
  #box [data-grab=l], #box [data-grab=r] { cursor: ew-resize }
  form { display: flex; gap: 8px; margin-top: 8px; }
- button, a { font: inherit; color: var(--fg); background: var(--bg-surface); border: 1px solid var(--border); padding: 4px 8px; cursor: pointer; text-decoration: none; }
- button[value=replace] { color: var(--plugin); border-color: var(--plugin); }
+ button, a { font: inherit; color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, transparent); border: 1px solid transparent; padding: 4px 12px; cursor: pointer; text-decoration: none; }
+ button:hover, a:hover { background: color-mix(in srgb, var(--fg) 19%, transparent); }
+ button:disabled { color: var(--fg-dim); cursor: default; background: color-mix(in srgb, var(--fg) 10%, transparent); }
+ button[value=replace] { color: var(--plugin); background: color-mix(in srgb, var(--plugin) 16%, transparent); }
 </style>
 
 <h1>crop image {{.ID}}</h1>
-<p>Drag a box over the image, adjust it by its handles, then keep the result.</p>
+<p>Drag a box over the image, adjust it, then save.</p>
 <div id="frame"><img id="pic" src="{{.ID}}/picture" alt=""><div id="box"></div></div>
 <form method="post">
   <input type="hidden" name="x" id="x"><input type="hidden" name="y" id="y">

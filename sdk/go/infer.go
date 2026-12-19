@@ -12,6 +12,22 @@ import (
 // Infer runs a model on an image. Close the result. progress can be nil, and ending ctx cancels.
 // A plugin has one run at a time and 8 waiting at most, the image open in the viewer goes first.
 func (p *Plugin) Infer(ctx context.Context, model, gallery string, imageID int64, progress func(done, total int)) (io.ReadCloser, error) {
+	job, err := p.StartInfer(ctx, model, gallery, imageID)
+	if err != nil {
+		return nil, err
+	}
+	return job.Result(ctx, progress)
+}
+
+// Job is a run monbooru took. Call Result, or it waits there.
+type Job struct {
+	p  *Plugin
+	id string
+}
+
+// StartInfer is the first half of Infer: it answers once monbooru took the run or said why it can't,
+// so a button can tell it at once.
+func (p *Plugin) StartInfer(ctx context.Context, model, gallery string, imageID int64) (*Job, error) {
 	var out struct {
 		Job string `json:"job"`
 	}
@@ -19,7 +35,12 @@ func (p *Plugin) Infer(ctx context.Context, model, gallery string, imageID int64
 	if err := p.Call(ctx, "POST", "/infer"+In(gallery), in, &out); err != nil {
 		return nil, err
 	}
-	return p.result(ctx, out.Job, progress)
+	return &Job{p, out.Job}, nil
+}
+
+// Result waits for the run and gives its picture, as Infer does.
+func (j *Job) Result(ctx context.Context, progress func(done, total int)) (io.ReadCloser, error) {
+	return j.p.result(ctx, j.id, progress)
 }
 
 // InferFile is Infer on a picture of your own, 64 MiB at most.

@@ -24,10 +24,18 @@ type monbooru struct {
 	base, peer        string
 	width, done, runs int
 	dropped           int
-	failure           string
+	failure, refused  string
+	// Holds the answer to the run until closed.
+	gate chan struct{}
 }
 
 func (m *monbooru) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	m.mu.Lock()
+	gate := m.gate
+	m.mu.Unlock()
+	if gate != nil && r.Method == "POST" && strings.HasSuffix(r.URL.Path, "/infer") {
+		<-gate
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	say := func(v any) { _ = json.NewEncoder(w).Encode(v) }
@@ -45,6 +53,11 @@ func (m *monbooru) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "GET /images/7":
 		say(map[string]any{"id": 7, "sha256": "abc", "width": m.width, "height": 50})
 	case "POST /infer":
+		if m.refused != "" {
+			w.WriteHeader(http.StatusConflict)
+			say(map[string]any{"code": "no_model", "error": m.refused})
+			return
+		}
 		m.runs++
 		m.done = 0
 		w.WriteHeader(http.StatusAccepted)
@@ -202,7 +215,7 @@ func TestALargeImageIsShownAsItIs(t *testing.T) {
 	if status, _ := m.call(t, "GET", copyPath, ""); status != http.StatusNoContent {
 		t.Errorf("the viewer gets %d", status)
 	}
-	if _, body := m.call(t, "POST", "/now", click); !strings.Contains(body, "shown as it is") {
+	if _, body := m.call(t, "POST", "/now", click); !strings.Contains(body, "Not upscaled: already 1600 px or more.") {
 		t.Errorf("the button says %s", body)
 	}
 	m.started(t, 0)
@@ -238,6 +251,47 @@ func TestAnOldCopyIsForgottenAndAPathStaysInTheFolder(t *testing.T) {
 	for _, sha := range []string{"../../etc/passwd", "..", "/"} {
 		if filepath.Dir(u.file(sha)) != dir {
 			t.Errorf("%q is %s", sha, u.file(sha))
+		}
+	}
+}
+
+func TestAButtonSaysARefusalAtOnce(t *testing.T) {
+	m, _ := start(t)
+	m.set(func() { m.refused = "no worker holds realesrgan-x4" })
+	_, body := m.call(t, "POST", "/now", click)
+	if !strings.Contains(body, `"level":"warn"`) || !strings.Contains(body, `"ok":false`) || !strings.Contains(body, `"message":"no worker holds realesrgan-x4"`) {
+		t.Errorf("the button says %s", body)
+	}
+	if status, _ := m.call(t, "GET", boxPath, ""); status != http.StatusNoContent {
+		t.Errorf("a refused run left a box: %d", status)
+	}
+	m.set(func() { m.refused = "" })
+	if _, body := m.call(t, "POST", "/now", click); !strings.Contains(body, `"ok":true`) {
+		t.Errorf("once a worker has it: %s", body)
+	}
+	m.started(t, 1)
+}
+
+func TestASecondClickWaitsForTheFirstsAnswer(t *testing.T) {
+	m, _ := start(t)
+	gate := make(chan struct{})
+	m.set(func() { m.refused, m.gate = "no worker holds realesrgan-x4", gate })
+	first := make(chan string)
+	go func() {
+		_, body := m.call(t, "POST", "/now", click)
+		first <- body
+	}()
+	time.Sleep(200 * time.Millisecond)
+	second := make(chan string)
+	go func() {
+		_, body := m.call(t, "POST", "/now", click)
+		second <- body
+	}()
+	time.Sleep(200 * time.Millisecond)
+	close(gate)
+	for _, body := range []string{<-first, <-second} {
+		if !strings.Contains(body, `"message":"no worker holds realesrgan-x4"`) {
+			t.Errorf("a click says %s", body)
 		}
 	}
 }

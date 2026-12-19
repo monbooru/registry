@@ -20,7 +20,7 @@ func (q *quality) imageBox(r *http.Request) (*monplug.Panel, error) {
 	}
 	score, scored := img.Data[q.Key(keyScore)]
 	if !scored {
-		return monplug.Blocks(monplug.Text("Not scored yet."), monplug.Button("Score it", "/rescore", "")), nil
+		return monplug.Blocks(monplug.Text("Not scored yet.")), nil
 	}
 	m, ok := q.measureOf(img)
 	if !ok {
@@ -144,7 +144,7 @@ func (q *quality) pairBox(r *http.Request) (*monplug.Panel, error) {
 	return monplug.Blocks(
 		monplug.Meter("Left", q.scoreOf(left)),
 		monplug.Meter("Right", q.scoreOf(right)),
-		monplug.Pair("Differ", fmt.Sprintf("%.0f%%", c.difference*100)),
+		monplug.Pair("Difference", fmt.Sprintf("%.0f%%", c.difference*100)),
 		monplug.Pair("Better", says),
 	), nil
 }

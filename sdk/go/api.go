@@ -20,7 +20,13 @@ type Error struct {
 	Message string `json:"error"`
 }
 
-func (e *Error) Error() string { return fmt.Sprintf("%d %s: %s", e.Status, e.Code, e.Message) }
+// Error is monbooru's sentence alone, so a plugin can show it as it is.
+func (e *Error) Error() string {
+	if e.Message == "" {
+		return strconv.Itoa(e.Status) + " " + http.StatusText(e.Status)
+	}
+	return e.Message
+}
 
 // StatusOf gives the HTTP status behind an error, 0 when monbooru didn't answer.
 func StatusOf(err error) int {

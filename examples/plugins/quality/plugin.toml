@@ -1,5 +1,5 @@
 contract        = 2
-version         = "0.1.0"
+version         = "0.1.1"
 description     = "Scores how sharp each image is, and says which of two copies to keep."
 command         = "./quality"
 command_windows = "./quality.exe"
@@ -17,7 +17,7 @@ path  = "/box/image/{gallery}/{image_id}"
 [[slot]]
 id    = "rescore"
 slot  = "detail-actions"
-label = "Rescore"
+label = "score"
 mode  = "relay"
 media = "image"
 path  = "/rescore"
@@ -25,7 +25,7 @@ path  = "/rescore"
 [[slot]]
 id    = "rescore-selection"
 slot  = "batch-bar"
-label = "Rescore"
+label = "score"
 mode  = "relay"
 media = "image"
 path  = "/rescore"
@@ -45,7 +45,7 @@ path  = "/box/tag/{gallery}/{tag}"
 [[slot]]
 id    = "rescore-tag"
 slot  = "tag-actions"
-label = "Rescore"
+label = "score"
 mode  = "relay"
 path  = "/rescore"
 
@@ -65,7 +65,7 @@ path  = "/box/pair/{gallery}/{a}/{b}"
 [[slot]]
 id    = "keep"
 slot  = "relations-actions"
-label = "Keep the sharper"
+label = "keep the sharper"
 mode  = "relay"
 path  = "/keep"
 
@@ -94,7 +94,7 @@ hint  = "A search. Empty scores every image."
 
 [settings.low]
 type    = "int"
-label   = "Low is under, in percent"
+label   = "Low below (%)"
 default = 30
 min     = 0
 max     = 100
@@ -102,12 +102,12 @@ max     = 100
 [settings.tag]
 type  = "bool"
 label = "Tag low images low_quality"
-hint  = "It goes when a later score is better, or when this is unticked."
+hint  = "Taken off when a later score is better."
 
 [settings.blocks]
 type    = "int"
-label   = "JPEG blocks weigh"
-hint    = "What they take off a score at most, in percent. 0 looks at the sharpness alone."
+label   = "JPEG blocks weight (%)"
+hint    = "What they take off a score at most. 0 looks at the sharpness alone."
 default = 50
 min     = 0
 max     = 100

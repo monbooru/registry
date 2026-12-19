@@ -1,5 +1,5 @@
 contract        = 2
-version         = "0.1.0"
+version         = "0.1.1"
 description     = "Shows a 4x copy of an image in the viewer."
 command         = "./upscale"
 command_windows = "./upscale.exe"
@@ -18,7 +18,7 @@ path  = "/copy/{gallery}/{image_id}/{sha256}"
 [[slot]]
 id    = "now"
 slot  = "detail-actions"
-label = "Upscale"
+label = "upscale"
 mode  = "relay"
 media = "image"
 path  = "/now"
@@ -32,15 +32,15 @@ path  = "/box/{gallery}/{sha256}"
 
 [settings.below]
 type    = "int"
-label   = "Only images under"
-hint    = "Pixels on the long side. Larger ones are shown as they are. The worker takes 2048 at most."
+label   = "Upscale images under (px)"
+hint    = "The long side. Larger ones are shown as they are. The worker takes 2048 at most."
 default = 1600
 min     = 64
 max     = 2048
 
 [settings.keep]
 type    = "int"
-label   = "Keep a copy for"
-hint    = "Days since it was last looked at."
+label   = "Keep a copy for (days)"
+hint    = "Since it was last looked at."
 default = 30
 min     = 1

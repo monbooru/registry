@@ -143,7 +143,7 @@ func red(img image.Image, x, y int) bool {
 func TestRotateTurnsTheImageClockwise(t *testing.T) {
 	m := start(t)
 	_, body := m.call(t, "POST", "/rotate", "application/json", `{"gallery": "main", "scope": {"image_ids": [7]}}`)
-	if !strings.Contains(body, `"message":"rotated"`) || !strings.Contains(body, `"refresh":true`) {
+	if !strings.Contains(body, `"message":"Rotated."`) || !strings.Contains(body, `"refresh":true`) {
 		t.Errorf("the button says %s", body)
 	}
 	if got := m.replaced.Bounds().Size(); got != image.Pt(2, 4) || !red(m.replaced, 1, 0) {
@@ -154,7 +154,7 @@ func TestRotateTurnsTheImageClockwise(t *testing.T) {
 func TestASelectionRunsAsATaskPastABadImage(t *testing.T) {
 	m := start(t)
 	_, body := m.call(t, "POST", "/rotate", "application/json", `{"gallery": "main", "scope": {"image_ids": [9, 7]}}`)
-	if !strings.Contains(body, "rotating 2 images") {
+	if !strings.Contains(body, "Rotating 2 images.") {
 		t.Errorf("the button says %s", body)
 	}
 	for range 100 {

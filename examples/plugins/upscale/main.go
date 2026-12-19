@@ -54,10 +54,12 @@ func (u *upscale) leave(r *http.Request) { u.cancel(r.PathValue("sha256"), false
 func (u *upscale) now(ctx context.Context, c monplug.Click) (monplug.Reply, error) {
 	started, err := u.start(ctx, c.Gallery, c.Scope.ImageIDs[0], true)
 	switch {
+	case monplug.StatusOf(err) == http.StatusConflict:
+		return monplug.Reply{Message: err.Error(), Warn: true}, nil
 	case err != nil:
 		return monplug.Reply{}, err
 	case !started:
-		return monplug.Reply{Message: fmt.Sprintf("Already %d px or more: shown as it is.", u.Settings().Int("below"))}, nil
+		return monplug.Reply{Message: fmt.Sprintf("Not upscaled: already %d px or more.", u.Settings().Int("below"))}, nil
 	}
 	return monplug.Reply{Message: "Upscaling."}, nil
 }

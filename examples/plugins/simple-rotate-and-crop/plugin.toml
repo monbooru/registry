@@ -1,5 +1,5 @@
 contract        = 2
-version         = "1.0.0"
+version         = "1.0.1"
 description     = "Rotates and crops images."
 command         = "./simple-rotate-and-crop"
 command_windows = "./simple-rotate-and-crop.exe"

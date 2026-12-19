@@ -33,9 +33,13 @@ type run struct {
 	// Started by the button: it goes on when the viewer leaves.
 	asked bool
 	end   context.CancelFunc
+	// Closed once monbooru took the run or refused it.
+	taken   chan struct{}
+	refused error
 }
 
-// Returns false when the image is too large to need a copy.
+// Returns false when the image is too large to need a copy. A run monbooru
+// refuses is said at once.
 func (u *upscale) start(ctx context.Context, gallery string, id int64, asked bool) (bool, error) {
 	img, err := u.Image(ctx, gallery, id)
 	if err != nil {
@@ -45,27 +49,45 @@ func (u *upscale) start(ctx context.Context, gallery string, id int64, asked boo
 		return false, nil
 	}
 	u.mu.Lock()
-	defer u.mu.Unlock()
 	if r := u.runs[img.SHA256]; r != nil && r.err == nil {
 		r.asked = r.asked || asked
-		return true, nil
+		u.mu.Unlock()
+		<-r.taken
+		u.mu.Lock()
+		defer u.mu.Unlock()
+		return r.refused == nil, r.refused
 	}
 	if _, ok := u.copy(img.SHA256); ok {
+		u.mu.Unlock()
 		return true, nil
 	}
-	r := &run{total: 1, asked: asked}
+	r := &run{total: 1, asked: asked, taken: make(chan struct{})}
 	u.runs[img.SHA256] = r
-	ctx, r.end = context.WithCancel(context.Background())
+	runCtx, end := context.WithCancel(context.Background())
+	r.end = end
+	u.mu.Unlock()
+	job, err := u.StartInfer(runCtx, model, gallery, img.ID)
+	u.mu.Lock()
+	r.refused = err
+	if err != nil && u.runs[img.SHA256] == r {
+		delete(u.runs, img.SHA256)
+	}
+	u.mu.Unlock()
+	close(r.taken)
+	if err != nil {
+		end()
+		return false, err
+	}
 	u.Go(func(stopped context.Context) {
-		defer context.AfterFunc(stopped, r.end)()
-		u.make(ctx, r, gallery, img)
+		defer context.AfterFunc(stopped, end)()
+		u.make(runCtx, r, gallery, img, job)
 	})
 	return true, nil
 }
 
-func (u *upscale) make(ctx context.Context, r *run, gallery string, img monplug.Image) {
+func (u *upscale) make(ctx context.Context, r *run, gallery string, img monplug.Image, job *monplug.Job) {
 	defer r.end()
-	picture, err := u.Infer(ctx, model, gallery, img.ID, func(done, total int) {
+	picture, err := job.Result(ctx, func(done, total int) {
 		u.mu.Lock()
 		defer u.mu.Unlock()
 		r.done, r.total = done, total
