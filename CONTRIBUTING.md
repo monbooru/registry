@@ -82,7 +82,7 @@ For its file, copy [`quality.json`](plugins/quality.json), or [`upscale.json`](p
 
 - The file's name is the plugin's name, and `command` in `plugin.toml` is `./NAME` (`./NAME.exe` for `command_windows`).
 - `asks` and `adds` repeat your `plugin.toml`. The check compares them with `-online`, once your commit is on GitHub, and `-fix` puts `asks` in the right order.
-- `commit` is the full hash of the commit to build. Leave `assets` out, it is added after the build.
+- `commit` is the full hash of the commit to build. It has to be on your repo's default branch. Leave `assets` out, it is added after the build.
 - In another language, leave out `repo`, `path` and `commit` too.
 
 A Go plugin is built here, for Linux and Windows:
@@ -98,8 +98,6 @@ A Go plugin is built here, for Linux and Windows:
 - Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category, anyone can vote with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry in the tab links to it. The votes are counted once a day and after each merge.
 
 ## Good to know
-
-Being listed is not a code review. A moderator checks that an entry is what it says, not every line of a plugin or an app.
 
 [POLICY](POLICY.md) says what is accepted, who can change an entry and how one is removed.
 

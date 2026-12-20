@@ -18,4 +18,4 @@
 - A takedown request goes in an issue titled `takedown: <path>`.
 - A plugin or an app whose repo disappears is removed.
 - The name of a removed entry is never given to another one.
-- In an emergency the maintainer deletes the entry on GitHub and adds it to `withdrawn` in `registry.json`. monbooru and monloader stop offering it.
+- In an emergency the maintainer deletes the entry on GitHub and adds it to `withdrawn` in `registry.json`. monbooru and monloader stop offering it, and monbooru turns it off once the monloader it is paired with passes it the new list.
