@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-18T18:45:34Z",
+  "at": "2026-12-20T14:40:03Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -428,6 +428,18 @@
       "stars": 3,
       "url": "https://github.com/monbooru/registry/discussions/76"
     },
+    "themes/clear_night": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/89"
+    },
+    "themes/firefly": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/90"
+    },
     "themes/lainbooru": {
       "up": 0,
       "down": 0,
@@ -440,11 +452,35 @@
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/78"
     },
+    "themes/melon_soda": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/91"
+    },
     "themes/old_steam": {
       "up": 0,
       "down": 0,
       "stars": 3,
       "url": "https://github.com/monbooru/registry/discussions/79"
+    },
+    "themes/sea_glass": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/92"
+    },
+    "themes/summer_dawn": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/93"
+    },
+    "themes/yozakura": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/94"
     },
     "taggers/animetimm-eva02": {
       "up": 0,
