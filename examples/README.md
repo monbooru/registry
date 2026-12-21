@@ -12,11 +12,11 @@ The three plugins are written on the Go helper, [`sdk/go`](../sdk/go).
 
 ## Plugins
 
-Install one from monloader's **Registry** tab. Or build it with `CGO_ENABLED=0 go build -o NAME .` (`NAME.exe` on Windows) and put its folder in `plugins/`, next to `monbooru.toml`. Then press **Enable** in monbooru's Settings -> Plugins, and **Restart** after a new build.
+Install one from monloader's **Registry** tab. Or build it with `CGO_ENABLED=0 go build -o NAME .` (`NAME.exe` on Windows) and put its folder in `plugins/`, next to `monbooru.toml`. Then press **Enable** in monbooru's Settings > Plugins, and **Restart** after a new build.
 
 To make your own:
 
 - Copy a folder and rename it: the folder's name is the plugin's name. `command` and `command_windows` in `plugin.toml` have to match.
 - In `go.mod`, change the module's name and remove the `replace` line, then run `go mod tidy`.
 - Add a `[[slot]]` in `plugin.toml` for each button, box or page, and answer its path in `main.go`.
-- `monbooru plugin check .` tells you if something is wrong.
+- `monbooru plugin check .` tells you if something is wrong. On Windows its answer is written to `plugin-check.txt` in the folder.

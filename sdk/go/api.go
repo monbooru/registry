@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -80,6 +81,12 @@ func (p *Plugin) Send(ctx context.Context, method, route, contentType string, bo
 		return resp, nil
 	}
 	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode == http.StatusUnauthorized && !p.managed && !strings.HasPrefix(route, "/pair/") {
+		select {
+		case p.refused <- struct{}{}:
+		default:
+		}
+	}
 	refused := &Error{Status: resp.StatusCode}
 	_ = json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(refused)
 	return nil, refused

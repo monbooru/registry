@@ -501,3 +501,64 @@ func TestARefusalWithoutASentenceSaysItsStatus(t *testing.T) {
 		t.Errorf("err = %q", err)
 	}
 }
+
+func TestALostPairingOffersAgain(t *testing.T) {
+	f := newFake(t)
+	var offers, lost atomic.Int32
+	f.mux.HandleFunc("POST /api/v1/pair/request", func(w http.ResponseWriter, _ *http.Request) {
+		answer(w, 200, map[string]string{"request_id": fmt.Sprint("r", offers.Add(1)), "status": "pending"})
+	})
+	f.mux.HandleFunc("GET /api/v1/pair/status", func(w http.ResponseWriter, r *http.Request) {
+		answer(w, 200, map[string]string{"status": "approved", "token": "token-" + r.URL.Query().Get("id")})
+	})
+	paired := func(r *http.Request) bool {
+		return r.Header.Get("Authorization") == "Bearer token-r2" || r.Header.Get("Authorization") == "Bearer token-r1" && lost.Load() == 0
+	}
+	f.mux.HandleFunc("POST /api/v1/pair/check", func(w http.ResponseWriter, r *http.Request) {
+		if !paired(r) {
+			answer(w, 401, map[string]string{"code": "unauthorized"})
+			return
+		}
+		answer(w, 200, map[string]string{"status": "approved"})
+	})
+	f.mux.HandleFunc("GET /api/v1/images/7", func(w http.ResponseWriter, r *http.Request) {
+		if !paired(r) {
+			answer(w, 401, map[string]string{"code": "unauthorized"})
+			return
+		}
+		answer(w, 200, map[string]any{"id": 7})
+	})
+	f.json("GET /api/v1/plugin/settings", 200, map[string]any{"values": map[string]any{"below": 5}})
+	t.Setenv("MONBOORU_URL", f.url)
+	t.Setenv("MONBOORU_TOKEN", "")
+	t.Setenv("MONBOORU_PLUGIN", "alone")
+	t.Setenv("MONBOORU_PLUGIN_DATA", t.TempDir())
+	t.Chdir(t.TempDir())
+	if err := os.WriteFile("plugin.toml", []byte("contract = 2\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	p := New()
+	done := make(chan error, 1)
+	go func() { done <- p.Run() }()
+	eventually(t, "the settings", func() bool { return p.Settings() != nil })
+
+	lost.Store(1)
+	if _, err := p.Image(context.Background(), "", 7); StatusOf(err) != 401 {
+		t.Fatalf("with the pairing gone: %v", err)
+	}
+	eventually(t, "the second offer", func() bool { return len(f.got("GET", "/plugin/settings")) == 2 })
+	if n := offers.Load(); n != 2 {
+		t.Errorf("%d offers", n)
+	}
+	if img, err := p.Image(context.Background(), "", 7); err != nil || img.ID != 7 {
+		t.Errorf("once approved again: %v", err)
+	}
+	raw, _ := os.ReadFile(filepath.Join(os.Getenv("MONBOORU_PLUGIN_DATA"), "credentials.json"))
+	if !strings.Contains(string(raw), "token-r2") {
+		t.Errorf("credentials kept: %s", raw)
+	}
+	p.stop()
+	if err := <-done; err != nil {
+		t.Error(err)
+	}
+}

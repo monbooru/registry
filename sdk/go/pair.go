@@ -1,6 +1,7 @@
 package monplug
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/json"
 	"errors"
@@ -12,7 +13,7 @@ import (
 	"time"
 )
 
-// For a plugin that monbooru doesn't start: the user approves it once in Settings -> Plugins.
+// For a plugin that monbooru doesn't start: the user approves it once in Settings > Plugins.
 func (p *Plugin) pair(base string) error {
 	kept := filepath.Join(p.DataDir, "credentials.json")
 	p.handle("POST /api/v1/pair/remove", func(w http.ResponseWriter, _ *http.Request) {
@@ -26,14 +27,49 @@ func (p *Plugin) pair(base string) error {
 		p.keys.Store(&k)
 	}
 	if k.Token == "" || !p.stillPaired(base) {
-		if err := p.offer(base); err != nil {
-			return err
-		}
-		raw, _ := json.Marshal(p.keys.Load())
-		if err := os.WriteFile(kept, raw, 0o600); err != nil {
+		if err := p.offerAndKeep(base, kept); err != nil {
 			return err
 		}
 	}
+	if err := p.readSettings(); err != nil {
+		return err
+	}
+	p.Go(func(ctx context.Context) { p.followPairing(ctx, base, kept) })
+	return nil
+}
+
+func (p *Plugin) followPairing(ctx context.Context, base, kept string) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-p.refused:
+		}
+		if p.stillPaired(base) {
+			continue
+		}
+		log.Print("monbooru ended this plugin's pairing; offering it again")
+		err := p.offerAndKeep(base, kept)
+		if err == nil {
+			err = p.readSettings()
+		}
+		if err != nil && ctx.Err() == nil {
+			log.Printf("pairing again: %v", err)
+			p.stop()
+			return
+		}
+	}
+}
+
+func (p *Plugin) offerAndKeep(base, kept string) error {
+	if err := p.offer(base); err != nil {
+		return err
+	}
+	raw, _ := json.Marshal(p.keys.Load())
+	return os.WriteFile(kept, raw, 0o600)
+}
+
+func (p *Plugin) readSettings() error {
 	var out struct {
 		Values Settings `json:"values"`
 	}
@@ -70,7 +106,7 @@ func (p *Plugin) offer(base string) error {
 		if err := p.reach(func() error { return p.Call(p.ctx, "POST", "/pair/request", in, &offered) }); err != nil {
 			return err
 		}
-		log.Printf("waiting for approval in monbooru, Settings -> Plugins")
+		log.Printf("waiting for approval in monbooru, Settings > Plugins")
 		var state struct{ Status, Token string }
 		for p.ctx.Err() == nil {
 			err := p.reach(func() error { return p.Call(p.ctx, "GET", "/pair/status?id="+url.QueryEscape(offered.ID), nil, &state) })

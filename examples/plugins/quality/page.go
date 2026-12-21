@@ -25,9 +25,9 @@ type search struct{ Label, Query string }
 func (q *quality) searches() []search {
 	key := q.Key(keyScore)
 	return []search{
-		{fmt.Sprintf("low, under %.2f", q.set.Load().low), q.under()},
-		{"under 0.50", "data:" + key + ":<0.5"},
-		{"over 0.80", "data:" + key + ":>0.8"},
+		{fmt.Sprintf("low, under %.0f%%", q.set.Load().low*100), q.under()},
+		{"under 50%", "data:" + key + ":<0.5"},
+		{"over 80%", "data:" + key + ":>0.8"},
 		{"no score", q.wanted(q.noScore())},
 	}
 }
@@ -62,7 +62,7 @@ func (q *quality) worstPage(w http.ResponseWriter, r *http.Request) {
 	}
 	var cards []card
 	for _, img := range found.Results {
-		cards = append(cards, card{img.ID, q.scoreOf(img)})
+		cards = append(cards, card{img.ID, q.scoreOf(img) * 100})
 	}
 	view["Cards"] = cards
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

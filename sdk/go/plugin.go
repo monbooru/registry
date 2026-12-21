@@ -50,6 +50,7 @@ type Plugin struct {
 	mux      *http.ServeMux
 	ready    chan struct{}
 	keys     atomic.Pointer[keys]
+	refused  chan struct{}
 	mu       sync.Mutex
 	settings Settings
 	ctx      context.Context
@@ -71,6 +72,7 @@ func New() *Plugin {
 		stdin:   os.Stdin,
 		mux:     http.NewServeMux(),
 		ready:   make(chan struct{}),
+		refused: make(chan struct{}, 1),
 	}
 	token := os.Getenv("MONBOORU_TOKEN")
 	p.managed = token != ""

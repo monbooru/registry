@@ -4,13 +4,13 @@
   <img src=".github/banner-mascot.png" alt="" width="160">
 </picture>
 
-Site profiles, rule sets, themes, auto-tagger models, plugins and apps for [monbooru](https://github.com/monbooru/monbooru).
+Site profiles, rule sets, themes, taggers, plugins and apps for [monbooru](https://github.com/monbooru/monbooru).
 
 ## Downloading from the registry
 
 monloader's **Registry** tab lists everything here. From it you can:
 
-- add a tag rule set, for downloads and for the auto-taggers;
+- add a tag rule set, for downloads and for the taggers;
 - add a site profile;
 - install a theme, a tagger or a plugin into the monbooru it is paired with.
 
@@ -21,9 +21,9 @@ You can also download them by hand, without the Registry tab:
 
 - **Site**: put its file in a `profiles/` folder next to `monloader.toml`, restart monloader and add the site on its Sites page.
 - **Rule set**: copy its rules into your own on monloader's Rules page.
-- **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings -> Plugins.
-- **Tagger**: copy its folder into monbooru's models folder, press **Install** on its row in Settings -> Auto-Tagger.
-- **Plugin**: build it and drop the folder in `<configdir>/plugins/` and press **Enable** on its row in Settings -> Plugins.
+- **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings > Plugins.
+- **Tagger**: copy its folder into the models folder of a monworker and download into it the files its `model.json` lists. It then shows in monbooru's Settings > Models.
+- **Plugin**: build it, drop the folder in `<configdir>/plugins/` and press **Enable** on its row in Settings > Plugins.
 
 `<configdir>` is the folder that holds `monbooru.toml` (`/config` on Docker).
 

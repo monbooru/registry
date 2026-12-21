@@ -1,11 +1,11 @@
 {
   "format": 2,
-  "description": "Scores how sharp images are, and which of two copies to keep",
+  "description": "Scores how sharp each image is, and says which of two copies to keep",
   "by": "leqwin",
   "source": "https://github.com/monbooru/registry/tree/main/examples/plugins/quality",
   "language": "go",
   "contract": 2,
-  "monbooru": "v1.26.0",
+  "monbooru": "v2.0.0",
   "asks": {
     "grants": [
       "read",

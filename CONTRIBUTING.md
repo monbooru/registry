@@ -93,9 +93,9 @@ A Go plugin is built here, for Linux and Windows:
 ## After the merge
 
 - A site profile, a rule set or a theme can be added from the Registry tab right away, and an app is listed there with its link.
-- A tagger can be installed once the registry has signed its files, usually within a few hours.
+- A tagger can be installed once the registry has signed its files, usually within a day.
 - A Go plugin is built here from the commit its file names, and can be installed directly from the tab once the build has been added to its manifest and signed. A plugin in another language is listed with a link to its repo.
-- Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category, anyone can vote with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry in the tab links to it. The votes are counted once a day and after each merge.
+- Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category, anyone can vote with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry in the tab links to it. The votes are counted after each merge and every few days.
 
 ## Good to know
 

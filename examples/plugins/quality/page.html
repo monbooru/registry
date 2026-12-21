@@ -44,7 +44,7 @@
   {{range .Cards}}
   <li><a href="/images/{{.ID}}" target="_top">
     <img src="/thumbnails/{{$.Gallery}}/{{.ID}}.jpg" alt="" loading="lazy">
-    <span class="score">#{{.ID}} <b>{{printf "%.2f" .Score}}</b></span>
+    <span class="score">#{{.ID}} <b>{{printf "%.0f%%" .Score}}</b></span>
   </a></li>
   {{end}}
 </ul>
