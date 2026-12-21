@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-20T14:40:03Z",
+  "at": "2026-12-21T17:08:17Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -380,11 +380,53 @@
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/70"
     },
+    "rules/camie-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/95"
+    },
     "rules/example": {
       "up": 0,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/71"
+    },
+    "rules/joytag-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/96"
+    },
+    "rules/pixai-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/97"
+    },
+    "rules/ptr-no-parent-tags": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/98"
+    },
+    "rules/ptr-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/99"
+    },
+    "rules/wd-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/100"
+    },
+    "rules/yandere-to-danbooru": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/101"
     },
     "plugins/image-converter": {
       "up": 0,
