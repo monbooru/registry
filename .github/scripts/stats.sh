@@ -159,6 +159,46 @@ mutate() {
   sleep 2
 }
 
+edit() {
+  if answer=$(gql write "$1" "$2" 2> "$tmp/refused"); then
+    sleep 2
+    return 0
+  fi
+  grep -q '"FORBIDDEN"' "$tmp/refused" && return 1
+  cat "$tmp/refused" >&2
+  exit 1
+}
+
+comments() {
+  cursor=null
+  while :; do
+    page=$(gql read 'query($id: ID!, $after: String) { node(id: $id) { ... on Discussion { comments(first: 100, after: $after) { nodes { body author { login } } pageInfo { hasNextPage endCursor } } } } }' \
+      "$(jq -n --arg id "$1" --argjson a "$cursor" '{id: $id, after: $a}')") || exit 1
+    printf '%s' "$page" | jq -r --arg b "$BOT" '.data.node.comments.nodes[] | select(.author.login == $b or .author.login == $b + "[bot]") | .body'
+    [ "$(printf '%s' "$page" | jq -r '.data.node.comments.pageInfo.hasNextPage')" = true ] || break
+    cursor=$(printf '%s' "$page" | jq '.data.node.comments.pageInfo.endCursor')
+  done
+}
+
+unlisted() {
+  jq -r -n --slurpfile p "$tmp/plan" --rawfile said "$tmp/said" --arg k "$1" \
+    '$p[0][$k].changes | split("\n")[] | select(. != "") | select(capture("\\]\\((?<url>[^)]*)\\)").url as $u | $said | contains("](" + $u + ")") | not)'
+}
+
+changes() {
+  id=$(printf '%s' "$1" | jq -r .id)
+  printf '%s' "$1" | jq -r .body > "$tmp/said"
+  unlisted "$2" > "$tmp/unlisted"
+  [ -s "$tmp/unlisted" ] || return 0
+  comments "$id" >> "$tmp/said"
+  unlisted "$2" > "$tmp/unlisted"
+  while read -r line; do
+    mutate 'mutation($id: ID!, $b: String!) { addDiscussionComment(input: {discussionId: $id, body: $b}) { comment { url } } }' \
+      "$(jq -n --arg id "$id" --arg b "**Changed** ${line#- }" '{id: $id, b: $b}')" || exit 1
+    echo "$2: posted a change, $(printf '%s' "$answer" | jq -r '.data.addDiscussionComment.comment.url')"
+  done < "$tmp/unlisted"
+}
+
 case "${1:-}" in
   open)
     have=$(discussions) || exit 1
@@ -175,11 +215,17 @@ case "${1:-}" in
         if [ "$(printf '%s' "$d" | jq .locked)" = true ]; then
           mutate 'mutation($id: ID!) { unlockLockable(input: {lockableId: $id}) { clientMutationId } }' "$(jq -n --arg id "$id" '{id: $id}')" || exit 1
         fi
-        mutate 'mutation($id: ID!, $t: String!, $b: String!) { updateDiscussion(input: {discussionId: $id, title: $t, body: $b}) { discussion { url } } }' \
-          "$(jq -n --arg id "$id" --arg t "$key" --arg b "$text" '{id: $id, t: $t, b: $b}')" || exit 1
-        echo "renamed $(printf '%s' "$d" | jq -r .title) to $key, $(printf '%s' "$d" | jq -r .url)"
-        have=$(printf '%s' "$have" | jq -c --arg id "$id" --arg t "$key" 'map(if .id == $id then .title = $t | .locked = false else . end)')
-      elif [ -z "$d" ]; then
+        if edit 'mutation($id: ID!, $t: String!, $b: String!) { updateDiscussion(input: {discussionId: $id, title: $t, body: $b}) { discussion { url } } }' \
+          "$(jq -n --arg id "$id" --arg t "$key" --arg b "$text" '{id: $id, t: $t, b: $b}')"; then
+          echo "renamed $(printf '%s' "$d" | jq -r .title) to $key, $(printf '%s' "$d" | jq -r .url)"
+          have=$(printf '%s' "$have" | jq -c --arg id "$id" --arg t "$key" 'map(if .id == $id then .title = $t | .locked = false else . end)')
+          continue
+        fi
+        echo "GitHub refused to rename $(printf '%s' "$d" | jq -r .url) to $key: a new discussion takes its place"
+        have=$(printf '%s' "$have" | jq -c --arg id "$id" 'map(if .id == $id then .locked = false else . end)')
+        d=""
+      fi
+      if [ -z "$d" ]; then
         mutate 'mutation($r: ID!, $c: ID!, $t: String!, $b: String!) { createDiscussion(input: {repositoryId: $r, categoryId: $c, title: $t, body: $b}) { discussion { url } } }' \
           "$(jq -n --arg r "$repo_id" --arg c "$category_id" --arg t "$key" --arg b "$text" '{r: $r, c: $c, t: $t, b: $b}')" || exit 1
         echo "opened $(printf '%s' "$answer" | jq -r '.data.createDiscussion.discussion.url')"
@@ -189,11 +235,7 @@ case "${1:-}" in
           mutate 'mutation($id: ID!) { unlockLockable(input: {lockableId: $id}) { clientMutationId } }' "$(jq -n --arg id "$id" '{id: $id}')" || exit 1
           echo "unlocked $key, back in the registry"
         fi
-        if printf '%s' "$d" | jq -e --arg b "$text" '(.body | gsub("\r"; "") | rtrimstr("\n")) != ($b | rtrimstr("\n"))' > /dev/null; then
-          mutate 'mutation($id: ID!, $b: String!) { updateDiscussion(input: {discussionId: $id, body: $b}) { discussion { url } } }' \
-            "$(jq -n --arg id "$id" --arg b "$text" '{id: $id, b: $b}')" || exit 1
-          echo "updated $(printf '%s' "$d" | jq -r .url)"
-        fi
+        changes "$d" "$key"
       fi
     done < "$tmp/entries"
     printf '%s' "$have" | jq -r '[.[] | select(.title | test("^(sites|rules|themes|taggers|plugins|apps)/[a-z0-9._-]+$"))] | group_by(.title)[] | sort_by(.number) | .[0] as $k | .[1:][] | select(.locked | not) | .id + "|" + .url + "|" + $k.title + "|" + ($k.number | tostring)' > "$tmp/copies"

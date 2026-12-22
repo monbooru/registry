@@ -43,5 +43,27 @@
   ],
   "repo": "https://github.com/monbooru/registry",
   "path": "examples/plugins/upscale",
-  "commit": "6982e4e92adfdc12557b1eacbb7ca44d8efea0a8"
+  "commit": "6982e4e92adfdc12557b1eacbb7ca44d8efea0a8",
+  "assets": {
+    "linux_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-upscale-6982e4e92adf/upscale_linux_amd64.tar.gz",
+      "size": 3207456,
+      "sha256": "8cf6dc5b455b10cbda0f4e23f1f01854f4381381386bd8f6382051313a14b221"
+    },
+    "linux_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-upscale-6982e4e92adf/upscale_linux_arm64.tar.gz",
+      "size": 2886559,
+      "sha256": "6aee2a3fa315e64ede27d9f3bcbe07640c079f589dcf67a99ef9d03dd0fec841"
+    },
+    "windows_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-upscale-6982e4e92adf/upscale_windows_amd64.zip",
+      "size": 3286308,
+      "sha256": "ca2aa82d594156c0fb42f61022e4aad8592bb0d18e341bb2511962ded23e355a"
+    },
+    "windows_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-upscale-6982e4e92adf/upscale_windows_arm64.zip",
+      "size": 2925558,
+      "sha256": "96375b062ba03d42f442bbc76755599ff2826316faa9f02f528d201e22c8cc88"
+    }
+  }
 }

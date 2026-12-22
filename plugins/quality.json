@@ -26,5 +26,27 @@
   ],
   "repo": "https://github.com/monbooru/registry",
   "path": "examples/plugins/quality",
-  "commit": "6982e4e92adfdc12557b1eacbb7ca44d8efea0a8"
+  "commit": "6982e4e92adfdc12557b1eacbb7ca44d8efea0a8",
+  "assets": {
+    "linux_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-quality-6982e4e92adf/quality_linux_amd64.tar.gz",
+      "size": 4242719,
+      "sha256": "b3a30d3a30e394257dc6eb6c30e81d8adaa4186de58dd2e5928357e35aaec1fe"
+    },
+    "linux_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-quality-6982e4e92adf/quality_linux_arm64.tar.gz",
+      "size": 3801145,
+      "sha256": "880dfd4d4957c33fc2aa827e91226bb269c0db084dcaf3639466a08337079610"
+    },
+    "windows_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-quality-6982e4e92adf/quality_windows_amd64.zip",
+      "size": 4340178,
+      "sha256": "c24b0bc6098f7b249197e87af2f09fe64119901bcb7eff9ca7b83957efa655a5"
+    },
+    "windows_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-quality-6982e4e92adf/quality_windows_arm64.zip",
+      "size": 3849779,
+      "sha256": "ff3be45760f25097e609c5d7eac178b86c9d8d3e9dd5dfcd2325b2040745d007"
+    }
+  }
 }
