@@ -20,10 +20,10 @@ Only Go plugins can install directly from monloader; the others link to their so
 You can also download them by hand, without the Registry tab:
 
 - **Site**: put its file in a `profiles/` folder next to `monloader.toml`, restart monloader and add the site on its Sites page.
-- **Rule set**: copy its rules into your own on monloader's Rules page.
+- **Rule set**: copy its site rules into your own on monloader's Rules page. For its tagger rules, use **Import rules** in monbooru, in the mappings tab of the tagger's **Configure** dialog.
 - **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings > Plugins.
 - **Tagger**: copy its folder into the models folder of a monworker and download into it the files its `model.json` lists. It then shows in monbooru's Settings > Models.
-- **Plugin**: build it, drop the folder in `<configdir>/plugins/` and press **Enable** on its row in Settings > Plugins.
+- **Plugin**: for a Go one, download the archive for your system from the `assets` links of its file in [`plugins/`](plugins) and unpack it in `<configdir>/plugins/`. For the others, get the folder from their `source` and put it there. Then press **Enable** on its row in Settings > Plugins.
 
 `<configdir>` is the folder that holds `monbooru.toml` (`/config` on Docker).
 

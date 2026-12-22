@@ -12,7 +12,7 @@ The three plugins are written on the Go helper, [`sdk/go`](../sdk/go).
 
 ## Plugins
 
-Install one from monloader's **Registry** tab. Or build it with `CGO_ENABLED=0 go build -o NAME .` (`NAME.exe` on Windows) and put its folder in `plugins/`, next to `monbooru.toml`. Then press **Enable** in monbooru's Settings > Plugins, and **Restart** after a new build.
+Install one from monloader's **Registry** tab, or [download its archive](../README.md#downloading-from-the-registry). Or build it with `CGO_ENABLED=0 go build -o NAME .` (`NAME.exe` on Windows) and put its folder in `plugins/`, next to `monbooru.toml`. Then press **Enable** in monbooru's Settings > Plugins, and **Restart** after a new build.
 
 To make your own:
 
