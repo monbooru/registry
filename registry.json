@@ -9,9 +9,14 @@
       "ptr-to-danbooru"
     ],
     "taggers": [
+      "pixai-v1",
       "wd-swinv2"
     ],
-    "themes": [],
+    "themes": [
+      "clear_night",
+      "firefly",
+      "summer_dawn"
+    ],
     "plugins": [
       "quality",
       "simple-rotate-and-crop",
