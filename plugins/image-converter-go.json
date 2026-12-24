@@ -1,0 +1,28 @@
+{
+  "format": 2,
+  "description": "Converts images between PNG, JPEG, WebP, JPEG XL and AVIF while keeping tags and metadata.",
+  "by": "mtp-lac",
+  "source": "https://github.com/mtp-lac/monbooru-image-converter-go",
+  "language": "go",
+  "contract": 2,
+  "monbooru": "v2.0.0",
+  "asks": {
+    "grants": [
+      "read",
+      "write"
+    ],
+    "models": [],
+    "events": []
+  },
+  "adds": [
+    "Convert",
+    "→ WebP",
+    "→ JPEG",
+    "→ PNG",
+    "→ JPEG XL",
+    "→ AVIF"
+  ],
+  "repo": "https://github.com/mtp-lac/monbooru-image-converter-go",
+  "path": ".",
+  "commit": "0e59c7548c752dbbca69ba09b436e827feb06e8a"
+}
