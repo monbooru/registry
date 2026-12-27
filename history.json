@@ -55,6 +55,17 @@
           "filename": "PLUGINS.md"
         }
       ]
+    },
+    {
+      "number": 102,
+      "url": "https://github.com/monbooru/registry/pull/102",
+      "author": "mtp-lac",
+      "merged_at": "2026-12-27T10:43:55Z",
+      "files": [
+        {
+          "filename": "plugins/image-converter-go.json"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-26T22:43:07Z",
+  "at": "2026-12-27T10:44:20Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -427,6 +427,12 @@
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/101"
+    },
+    "plugins/image-converter-go": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/103"
     },
     "plugins/image-converter": {
       "up": 0,
