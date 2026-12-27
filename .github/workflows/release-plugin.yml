@@ -69,7 +69,7 @@ jobs:
         if: steps.pin.outputs.exists == 'false'
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version-file: src/${{ steps.pin.outputs.path }}/go.mod
+          go-version-file: registry/examples/plugins/quality/go.mod
           cache: false
 
       - name: Build the archives
