@@ -87,7 +87,7 @@ For its file, copy [`quality.json`](plugins/quality.json), or [`upscale.json`](p
 
 A Go plugin is built here, for Linux and Windows:
 
-- `path` is a folder with a `main` package and its own `go.mod`, `.` for the top of the repo. Its Go version can't be newer than [monbooru's](https://github.com/monbooru/monbooru/blob/main/go.mod), and nothing can need a C compiler.
+- `path` is a folder with a `main` package and its own `go.mod`, `.` for the top of the repo. Its Go version can't be newer than [monbooru's](https://github.com/monbooru/monbooru/blob/main/go.mod), and nothing can need a C compiler or load a library from the machine it runs on: the build uses `-tags nodynamic` and refuses a Linux program that is not static.
 - The archive only has the program, `plugin.toml`, `README.md` and `LICENSE`: put a page or an image in the program with `go:embed`.
 
 ## After the merge

@@ -93,7 +93,11 @@ jobs:
             rm -rf "$RUNNER_TEMP/pkg"
             mkdir -p "$RUNNER_TEMP/pkg/$NAME"
             CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
-              go build -trimpath -ldflags '-s -w' -o "$RUNNER_TEMP/pkg/$NAME/$bin" .
+              go build -tags nodynamic -trimpath -ldflags '-s -w' -o "$RUNNER_TEMP/pkg/$NAME/$bin" .
+            if [ "$os" = linux ] && readelf -l "$RUNNER_TEMP/pkg/$NAME/$bin" | grep -q INTERP; then
+              echo "::error::$bin for $arch is not a static program: it would load libraries from the machine it runs on"
+              exit 1
+            fi
             for f in plugin.toml README.md LICENSE; do
               if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/pkg/$NAME/"; fi
             done
