@@ -1,13 +1,22 @@
 {
-  "format": 1,
-  "description": "Tag cloud page with category mix, top N and palette (Python 3.9+, stdlib only)",
+  "format": 2,
+  "description": "A read-only tag cloud page for Monbooru, built on Bookbooru's Tag Cloud.",
   "by": "GideonLovecraft",
   "source": "https://github.com/GideonLovecraft/monbooru-tag-cloud",
-  "language": "python",
-  "contract": 1,
-  "monbooru": "v1.24.1",
-  "asks": [
-    "read"
+  "language": "go",
+  "contract": 2,
+  "monbooru": "v2.0.0",
+  "asks": {
+    "grants": [
+      "read"
+    ],
+    "models": [],
+    "events": []
+  },
+  "adds": [
+    "Tag Cloud"
   ],
-  "adds": "a tag cloud page"
+  "repo": "https://github.com/GideonLovecraft/monbooru-tag-cloud",
+  "path": ".",
+  "commit": "2901d05a5e11b28d59d47999d85527892a5c0410"
 }
