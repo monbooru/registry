@@ -55,7 +55,7 @@ flowchart TD
 What to send:
 
 - **Site profile**: on monloader's Sites page, press edit on the site and go to its share tab. It checks the file and opens GitHub with it.
-- **Rule set**: on monloader's Rules page, use Share your rules. The page also lists the tagger mappings you made in monbooru, so they can go in the same set. From monbooru you can get to that page with Share in monloader, in the share tab of a tagger's dialog.
+- **Rule set**: on monloader's Rules page, use Share your rules. The page also lists your tagger rules in monbooru, so they can go in the same set. From monbooru you can get to that page with Share in monloader, in the share tab of a tagger's dialog.
 - **Theme**: a folder with a `theme.css` that only sets variables on `:root`, a `theme.json`, a `LICENSE` and your PNG images. The images are `logo.png`, `favicon.png` and the `mascot-*.png` drawings, named as in the [starter](examples/themes/starter), 128 KiB each at most and 512 KiB for the folder.
 - **Tagger**: a folder with a `model.json` giving the address, size and sha256 of each file of the model. The model has to be on Hugging Face, and each address has to name a commit (`/resolve/<commit>/`) so the file can't change. When the model needs them, add its settings as `profile_default.json` and its label rules as `dispatch_default.json`.
 - **Plugin**: one JSON file saying what it does, what it asks for, the oldest monbooru it has been tested with and where its source is. See [Listing a plugin](#listing-a-plugin).
