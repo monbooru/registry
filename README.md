@@ -14,6 +14,8 @@ monloader's **Registry** tab lists everything here. From it you can:
 - add a site profile;
 - install a theme, a tagger or a plugin into the monbooru it is paired with.
 
+The **Registry** tab, **Import rules** and the plugins monloader installs need monbooru and monloader v2.0.0 or later.
+
 monloader reads the registry when you open the tab or press Refresh.  
 Only Go plugins can install directly from monloader; the others link to their source.
 
