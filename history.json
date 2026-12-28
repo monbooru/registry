@@ -66,6 +66,17 @@
           "filename": "plugins/image-converter-go.json"
         }
       ]
+    },
+    {
+      "number": 104,
+      "url": "https://github.com/monbooru/registry/pull/104",
+      "author": "GideonLovecraft",
+      "merged_at": "2026-12-28T08:21:40Z",
+      "files": [
+        {
+          "filename": "plugins/tag-cloud.json"
+        }
+      ]
     }
   ]
 }
