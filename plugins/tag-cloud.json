@@ -18,5 +18,27 @@
   ],
   "repo": "https://github.com/GideonLovecraft/monbooru-tag-cloud",
   "path": ".",
-  "commit": "2901d05a5e11b28d59d47999d85527892a5c0410"
+  "commit": "2901d05a5e11b28d59d47999d85527892a5c0410",
+  "assets": {
+    "linux_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-tag-cloud-2901d05a5e11/tag-cloud_linux_amd64.tar.gz",
+      "size": 5082767,
+      "sha256": "ddf92823d6b9f794756d92309464ad55de51abb77b5d99928481978f790eb3f8"
+    },
+    "linux_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-tag-cloud-2901d05a5e11/tag-cloud_linux_arm64.tar.gz",
+      "size": 4657350,
+      "sha256": "7f57937ea30d0c6a4dd0c8ad1f9ca0c937bdcc884192830bbadc609da1b4307c"
+    },
+    "windows_amd64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-tag-cloud-2901d05a5e11/tag-cloud_windows_amd64.zip",
+      "size": 5180341,
+      "sha256": "723405f7ac97aad60830aacbe2c043a9d147e9117290bc75f22c8310227b275b"
+    },
+    "windows_arm64": {
+      "url": "https://github.com/monbooru/registry/releases/download/plugin-tag-cloud-2901d05a5e11/tag-cloud_windows_arm64.zip",
+      "size": 4707907,
+      "sha256": "36ff3546349b9a7f1578177e74a1387b7a4db45362df5a7cfc016292006ea261"
+    }
+  }
 }

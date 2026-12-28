@@ -11,7 +11,7 @@
 //
 // The paths are the same as in plugin.toml. /api/v1/docs on your monbooru has the API and
 // the calls it makes to a plugin, and the rest is at
-// https://monbooru.github.io/mondocs/advanced/writing-plugins.html
+// https://docs.monbooru.com/advanced/writing-plugins.html
 package monplug
 
 import (

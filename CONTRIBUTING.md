@@ -76,7 +76,7 @@ When you write a file by hand:
 
 Write it in Go if you can: the registry builds it, and people install it from the Registry tab in one click. Another language works too, since everything is HTTP and JSON, but the plugin will be listed as a link and will need to be installed by hand.
 
-Start from one of the [examples](examples), and see [Writing a plugin](https://monbooru.github.io/mondocs/advanced/writing-plugins.html). Run `monbooru plugin check path/to/your-plugin` before sending it.
+Start from one of the [examples](examples), and see [Writing a plugin](https://docs.monbooru.com/advanced/writing-plugins.html). Run `monbooru plugin check path/to/your-plugin` before sending it.
 
 For its file, copy [`quality.json`](plugins/quality.json), or [`upscale.json`](plugins/upscale.json) if it runs a model in monworker, and change the values:
 
@@ -114,7 +114,7 @@ For issues regarding a plugin, a theme or an app made by someone else: use its o
 
 ## References
 
-- [Site profiles: the file format](https://monbooru.github.io/mondocs/addons/monloader/development.html#site-profiles)
-- [Themes: making your own and the variables](https://monbooru.github.io/mondocs/advanced/themes.html)
-- [Taggers: your own models](https://monbooru.github.io/mondocs/advanced/auto-tagger.html#your-own-models)
-- [Writing a plugin](https://monbooru.github.io/mondocs/advanced/writing-plugins.html)
+- [Site profiles: the file format](https://docs.monbooru.com/addons/monloader/development.html#site-profiles)
+- [Themes: making your own and the variables](https://docs.monbooru.com/advanced/themes.html)
+- [Taggers: your own models](https://docs.monbooru.com/advanced/auto-tagger.html#your-own-models)
+- [Writing a plugin](https://docs.monbooru.com/advanced/writing-plugins.html)
