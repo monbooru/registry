@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "description": "pixivFANBOX",
+  "family": "generic",
+  "kind": "other",
+  "post_url_template": "https://www.fanbox.cc/@{creatorId}/posts/{id}",
+  "md5_search_template": "",
+  "older_tag": "",
+  "auth": "cookies",
+  "example": "https://www.fanbox.cc/@official/posts/10580243",
+  "hosts": [],
+  "category_overrides": {},
+  "rating_overrides": {},
+  "default_rating": "",
+  "needs_tags": false,
+  "has_notes": false,
+  "options": {}
+}
