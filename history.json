@@ -77,6 +77,17 @@
           "filename": "plugins/tag-cloud.json"
         }
       ]
+    },
+    {
+      "number": 105,
+      "url": "https://github.com/monbooru/registry/pull/105",
+      "author": "dpusceddu",
+      "merged_at": "2026-12-29T20:02:44Z",
+      "files": [
+        {
+          "filename": "sites/fanbox.json"
+        }
+      ]
     }
   ]
 }

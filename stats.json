@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-27T10:44:20Z",
+  "at": "2026-12-29T20:03:16Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -85,6 +85,12 @@
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/21"
+    },
+    "sites/fanbox": {
+      "up": 0,
+      "down": 0,
+      "stars": 0,
+      "url": "https://github.com/monbooru/registry/discussions/107"
     },
     "sites/fantia": {
       "up": 0,
@@ -211,12 +217,6 @@
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/42"
-    },
-    "sites/mangapark": {
-      "up": 0,
-      "down": 0,
-      "stars": 0,
-      "url": "https://github.com/monbooru/registry/discussions/43"
     },
     "sites/mangaread": {
       "up": 0,
