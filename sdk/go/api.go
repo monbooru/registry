@@ -136,6 +136,8 @@ func (p *Plugin) Count(ctx context.Context, gallery, query string) (int, error) 
 	return page.Total, err
 }
 
+const codeBadCursor = "bad_cursor"
+
 // Images goes through a search, newest first. Changes made meanwhile don't make it skip or
 // repeat an image.
 func (p *Plugin) Images(ctx context.Context, gallery, query string) iter.Seq2[Image, error] {
@@ -153,7 +155,7 @@ func (p *Plugin) Images(ctx context.Context, gallery, query string) iter.Seq2[Im
 			err := p.Call(ctx, "GET", route+after, nil, &page)
 			// The last image was deleted meanwhile, so continue from the one before.
 			var refused *Error
-			if errors.As(err, &refused) && refused.Code == "bad_cursor" && len(seen) > 1 {
+			if errors.As(err, &refused) && refused.Code == codeBadCursor && len(seen) > 1 {
 				seen = seen[:len(seen)-1]
 				continue
 			}

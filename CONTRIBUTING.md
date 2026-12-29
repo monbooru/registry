@@ -1,6 +1,6 @@
 # Contributing
 
-The registry lists community content for monbooru, so everyone else can find it and get it from monloader's Registry tab. Anyone can ask to add an entry with a pull request.
+The registry lists community content for monbooru, so everyone else can find it and get it from monloader's Registry page. Anyone can ask to add an entry with a pull request.
 
 This file is only about the registry. For a bug, a feature or a change in the apps, see [monbooru's CONTRIBUTING](https://github.com/monbooru/monbooru/blob/main/CONTRIBUTING.md).
 
@@ -19,7 +19,7 @@ There are six kinds of entries, one folder each:
 
 ## Adding an entry
 
-For a site profile or tag rules you don't have to write anything, monloader does it.
+For a site profile or tag rules you don't have to write anything: monloader does it.
 
 ```mermaid
 ---
@@ -39,7 +39,7 @@ flowchart TD
     app & hand & fix --> pr["`**Pull request**
     one entry per pull request`"]
     pr --> review["`**Moderator approves**`"]
-    review --> ship(["`**Merged: the Registry tab in monloader lists it at the next refresh**`"])
+    review --> ship(["`**Merged: the Registry page in monloader lists it at the next refresh**`"])
 
     class ship hub;
     class app,hand,fix,pr,review step;
@@ -54,14 +54,14 @@ flowchart TD
 
 What to send:
 
-- **Site profile**: on monloader's Sites page, press edit on the site and go to its share tab. It checks the file and opens GitHub with it.
-- **Rule set**: on monloader's Rules page, use Share your rules. The page also lists your tagger rules in monbooru, so they can go in the same set. From monbooru you can get to that page with Share in monloader, in the share tab of a tagger's dialog.
+- **Site profile**: on monloader's Sites page, press Edit on the site and go to its share tab. It checks the file and opens GitHub with it.
+- **Rule set**: on monloader's Rules page, use Share your rules. The page it opens also lists the tagger rules you have in monbooru, so they can go in the same set. From monbooru, Share in monloader opens the same page: it is in the share tab of a tagger's dialog.
 - **Theme**: a folder with a `theme.css` that only sets variables on `:root`, a `theme.json`, a `LICENSE` and your PNG images. The images are `logo.png`, `favicon.png` and the `mascot-*.png` drawings, named as in the [starter](examples/themes/starter), 128 KiB each at most and 512 KiB for the folder.
 - **Tagger**: a folder with a `model.json` giving the address, size and sha256 of each file of the model. The model has to be on Hugging Face, and each address has to name a commit (`/resolve/<commit>/`) so the file can't change. When the model needs them, add its settings as `profile_default.json` and its label rules as `dispatch_default.json`.
 - **Plugin**: one JSON file saying what it does, what it asks for, the oldest monbooru it has been tested with and where its source is. See [Listing a plugin](#listing-a-plugin).
 - **App**: one JSON file with its title, a description, its author, its platform, what it works with (monbooru, monloader, monsender) and its link.
 
-Please get it working on your own install before sending anything. You can find existing entries in the repo and [`examples/`](examples) has some simple examples to start from.
+Please get it working on your own install before sending anything. The entries already in the repo show what one looks like, and [`examples/`](examples) has simple ones to start from.
 
 A tagger whose label file monworker can't read needs code first, so it starts with an issue in [monworker](https://github.com/monbooru/monworker/issues).
 
@@ -74,7 +74,7 @@ When you write a file by hand:
 
 ## Listing a plugin
 
-Write it in Go if you can: the registry builds it, and people install it from the Registry tab in one click. Another language works too, since everything is HTTP and JSON, but the plugin will be listed as a link and will need to be installed by hand.
+Write it in Go if you can: the registry builds it, and people install it from the Registry page in one click. Another language works too, since everything is HTTP and JSON, but the plugin will be listed as a link and will need to be installed by hand.
 
 Start from one of the [examples](examples), and see [Writing a plugin](https://docs.monbooru.com/advanced/writing-plugins.html). Run `monbooru plugin check path/to/your-plugin` before sending it.
 
@@ -92,25 +92,26 @@ A Go plugin is built here, for Linux and Windows:
 
 ## After the merge
 
-- A site profile, a rule set or a theme can be added from the Registry tab right away, and an app is listed there with its link.
+- A site profile, a rule set or a theme can be added from the Registry page right away, and an app is listed there with its link.
 - A tagger can be installed once the registry has signed its files, usually within a day.
-- A Go plugin is built here from the commit its file names, and can be installed directly from the tab once the build has been added to its manifest and signed. A plugin in another language is listed with a link to its repo.
-- Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category, anyone can vote with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry in the tab links to it. The votes are counted after each merge and every few days.
+- A Go plugin is built here from the commit its file names, and can be installed directly from the page once the build has been added to its manifest and signed. A plugin in another language is listed with a link to its repo.
+- Your entry gets its own discussion in the [Registry](https://github.com/monbooru/registry/discussions/categories/registry) category. Anyone can vote on it with a thumbs-up or a thumbs-down, and comments are welcome. The `+N -N` beside your entry on the page links to it. The votes are counted after each merge and every few days.
 
 ## Good to know
 
 [POLICY](POLICY.md) says what is accepted, who can change an entry and how one is removed.
 
-An entry names who made it in `by`, and the Registry tab shows it. For a rule set that's you, under your GitHub login. For a theme, a tagger, a plugin or an app it's its author, also when someone else sends the pull request. A site profile has none.
+An entry names who made it in `by`, and the Registry page shows it. For a rule set that's you, under your GitHub login. For a theme, a tagger, a plugin or an app it's the author, even when someone else sends the pull request. A site profile has none.
 
 A tagger's `by` is the author of the model. Like a site profile, its entry has no owner and anyone can send a change to it.
 
-The files in the registry are public domain (CC0), except the themes and the plugins and the theme under `examples/`, which each carry their own licence file. This is only about the files here: your plugin or your app keeps the licence it has in its own repo.
+The files in the registry are public domain (CC0). The exceptions are the themes, and the plugins and the theme under `examples/`: each one carries its own licence file. This is only about the files here: your plugin or your app keeps the licence it has in its own repo.
 
 ## Issues
 
-Open an issue here for an entry (a tagger, a rule set, a listing) or for the examples. 
-For issues regarding a plugin, a theme or an app made by someone else: use its own tracker, which is the `source` of its entry.
+Open an issue here for an entry (a tagger, a rule set, a listing) or for the examples.
+
+For a plugin, a theme or an app that someone else made, use its own tracker: the `source` of its entry. For a site that downloads badly, open the issue in [monloader](https://github.com/monbooru/monloader/issues).
 
 ## References
 

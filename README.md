@@ -8,18 +8,18 @@ Site profiles, rule sets, themes, taggers, plugins and apps for [monbooru](https
 
 ## Downloading from the registry
 
-monloader's **Registry** tab lists everything here. From it you can:
+monloader's **Registry** page lists everything here. From it you can:
 
 - add a tag rule set, for downloads and for the taggers;
 - add a site profile;
 - install a theme, a tagger or a plugin into the monbooru it is paired with.
 
-The **Registry** tab, **Import rules** and the plugins monloader installs need monbooru and monloader v2.0.0 or later.
+The **Registry** page, **Import rules** and the plugins monloader installs need monbooru and monloader v2.0.0 or later.
 
 monloader reads the registry when you open the tab or press Refresh.  
 Only Go plugins can install directly from monloader; the others link to their source.
 
-You can also download them by hand, without the Registry tab:
+You can also download them by hand, without the Registry page:
 
 - **Site**: put its file in a `profiles/` folder next to `monloader.toml`, restart monloader and add the site on its Sites page.
 - **Rule set**: copy its site rules into your own on monloader's Rules page. For its tagger rules, use **Import rules** in monbooru, in the rules tab of the tagger's **Configure** dialog.
