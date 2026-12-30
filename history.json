@@ -88,6 +88,17 @@
           "filename": "sites/fanbox.json"
         }
       ]
+    },
+    {
+      "number": 106,
+      "url": "https://github.com/monbooru/registry/pull/106",
+      "author": "GideonLovecraft",
+      "merged_at": "2026-12-30T07:36:46Z",
+      "files": [
+        {
+          "filename": "plugins/tag-cloud.json"
+        }
+      ]
     }
   ]
 }
