@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-29T20:03:16Z",
+  "at": "2026-12-31T18:58:00Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -549,7 +549,7 @@
       "url": "https://github.com/monbooru/registry/discussions/82"
     },
     "taggers/pixai-v1": {
-      "up": 1,
+      "up": 3,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/83"
