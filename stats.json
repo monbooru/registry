@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2026-12-31T18:58:00Z",
+  "at": "2027-01-01T15:53:09Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -45,7 +45,7 @@
       "url": "https://github.com/monbooru/registry/discussions/14"
     },
     "sites/danbooru": {
-      "up": 0,
+      "up": 1,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/15"
@@ -549,7 +549,7 @@
       "url": "https://github.com/monbooru/registry/discussions/82"
     },
     "taggers/pixai-v1": {
-      "up": 3,
+      "up": 4,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/83"
