@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "description": "An interactive atlas of how tags co-occur across your library",
+  "by": "sr-patel",
+  "source": "https://github.com/sr-patel/monbooru-tag-atlas",
+  "language": "go",
+  "contract": 2,
+  "monbooru": "v2.0.0",
+  "asks": {
+    "grants": [
+      "read"
+    ],
+    "models": [],
+    "events": []
+  },
+  "adds": [
+    "Tag Atlas"
+  ],
+  "repo": "https://github.com/sr-patel/monbooru-tag-atlas",
+  "path": ".",
+  "commit": "43cfc1e286fe659dcacf57cf0f6903d4f1a1d1f0"
+}
