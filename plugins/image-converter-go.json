@@ -24,27 +24,5 @@
   ],
   "repo": "https://github.com/mtp-lac/monbooru-image-converter-go",
   "path": ".",
-  "commit": "ecfb856dc843ba0619807a7f3eb6da7727d25793",
-  "assets": {
-    "linux_amd64": {
-      "url": "https://github.com/monbooru/registry/releases/download/plugin-image-converter-go-ecfb856dc843/image-converter-go_linux_amd64.tar.gz",
-      "size": 6011877,
-      "sha256": "ea767c790e6f9772448bb37fb29596b066a5795d8f8df0dbac206b7abe23f876"
-    },
-    "linux_arm64": {
-      "url": "https://github.com/monbooru/registry/releases/download/plugin-image-converter-go-ecfb856dc843/image-converter-go_linux_arm64.tar.gz",
-      "size": 5332933,
-      "sha256": "9729c99da2edc308edd65347fdbf4a9fb52c82d2b1708554ebc0fe0736f18e21"
-    },
-    "windows_amd64": {
-      "url": "https://github.com/monbooru/registry/releases/download/plugin-image-converter-go-ecfb856dc843/image-converter-go_windows_amd64.zip",
-      "size": 6127729,
-      "sha256": "f572eea6010719a54102110aa9179582b642427d9aa5b595bdf2e592a09af727"
-    },
-    "windows_arm64": {
-      "url": "https://github.com/monbooru/registry/releases/download/plugin-image-converter-go-ecfb856dc843/image-converter-go_windows_arm64.zip",
-      "size": 5390538,
-      "sha256": "ab1cccd5ae4575ccbe8c8d5a3bcfcf5799e53575c10d654d10f5a1eebfa1c1f2"
-    }
-  }
+  "commit": "c352c9c23b41ae16555a2959977b7859df2b1933"
 }
