@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "at": "2027-01-01T15:53:09Z",
+  "at": "2027-01-01T22:06:05Z",
   "votes": {
     "sites/8muses": {
       "up": 0,
@@ -561,7 +561,7 @@
       "url": "https://github.com/monbooru/registry/discussions/84"
     },
     "taggers/wd-swinv2": {
-      "up": 1,
+      "up": 2,
       "down": 0,
       "stars": 0,
       "url": "https://github.com/monbooru/registry/discussions/85"
