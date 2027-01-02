@@ -99,6 +99,17 @@
           "filename": "plugins/tag-cloud.json"
         }
       ]
+    },
+    {
+      "number": 109,
+      "url": "https://github.com/monbooru/registry/pull/109",
+      "author": "mtp-lac",
+      "merged_at": "2027-01-02T09:26:19Z",
+      "files": [
+        {
+          "filename": "plugins/image-converter-go.json"
+        }
+      ]
     }
   ]
 }
