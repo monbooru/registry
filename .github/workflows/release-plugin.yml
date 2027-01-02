@@ -144,7 +144,7 @@ jobs:
           fi
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$NAME $(printf '%s' "$COMMIT" | cut -c1-12)" \
-            --notes "Built from commit $COMMIT. Install it from monloader's Registry tab, or unpack the archive for your machine into <configdir>/plugins/ and press Enable in monbooru's Settings -> Plugins."
+            --notes "Built from commit $COMMIT. Install it from monloader's Registry page, or unpack the archive for your machine into <configdir>/plugins/ and press Enable in monbooru's Settings -> Plugins."
           {
             echo "Paste into plugins/$NAME.json:"
             echo '```json'

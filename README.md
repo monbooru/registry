@@ -16,16 +16,16 @@ monloader's **Registry** page lists everything here. From it you can:
 
 The **Registry** page, **Import rules** and the plugins monloader installs need monbooru and monloader v2.0.0 or later.
 
-monloader reads the registry when you open the tab or press Refresh.  
+monloader reads the registry when you open the page or press Refresh.  
 Only Go plugins can install directly from monloader; the others link to their source.
 
 You can also download them by hand, without the Registry page:
 
 - **Site**: put its file in a `profiles/` folder next to `monloader.toml` and restart monloader.
 - **Rule set**: copy its site rules into your own on monloader's Rules page. For its tagger rules, use **Import rules** in monbooru, in the rules tab of the tagger's **Configure** dialog.
-- **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings > Plugins.
+- **Theme**: drop its folder in `<configdir>/themes/` and pick it in Settings > Plugins and themes.
 - **Tagger**: copy its folder into the models folder of a monworker and download into it the files its `model.json` lists. It then shows in monbooru's Settings > Models.
-- **Plugin**: for a Go one, download the archive for your system from the `assets` links of its file in [`plugins/`](plugins) and unpack it in `<configdir>/plugins/`. For the others, get the folder from their `source` and put it there. Then press **Enable** on its row in Settings > Plugins.
+- **Plugin**: for a Go one, download the archive for your system from the `assets` links of its file in [`plugins/`](plugins) and unpack it in `<configdir>/plugins/`. For the others, get the folder from their `source` and put it there. Then press **Enable** on its row in Settings > Plugins and themes.
 
 `<configdir>` is the folder that holds `monbooru.toml` (`/config` on Docker).
 
